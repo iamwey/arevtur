@@ -32,7 +32,7 @@ customElements.define(name, class Inputs extends XElement {
 
 		this.inputSetIndex = Number(localStorage.getItem('input-set-index')) || 0;
 		// todo[high] try catch JSON.parse
-		this.inputSets = JSON.parse(localStorage.getItem('input-sets')) || [{name: null}];
+		this.inputSets = JSON.parse(localStorage.getItem('input-sets')) || [{name: null, tradeQueries: []}];
 		this.sharedWeightEntries = JSON.parse(localStorage.getItem('shared-weight-entries')) || [];
 
 		this.$('#version-input').autocompletes = ['PoE 1', 'PoE 2'];
@@ -122,7 +122,7 @@ customElements.define(name, class Inputs extends XElement {
 		});
 		this.$('#clear-all-input-sets-button').addEventListener('click', e => {
 			this.clearChildren('#input-set-list');
-			this.inputSets = [{name: null}];
+			this.inputSets = [{name: null, tradeQueries: []}];
 			this.addInputSetEl();
 			this.setInputSetIndex(0);
 			this.store();
