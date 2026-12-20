@@ -4,6 +4,7 @@
   "main": "src/main.js",
   "scripts": {
     "start": "electron --trace-warnings .",
+    "test": "node test/unit/run.js",
     "build": "build",
     "ship": ". ./git_token && git push --follow-tags && rm -rf dist && build -lwp always",
     "windowShip": "gitpersonal && git push --follow-tags && rm -rf dist && electron-builder -wp always",
