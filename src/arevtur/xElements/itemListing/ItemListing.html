@@ -46,6 +46,12 @@
 		overflow: hidden;
 	}
 
+	#build-changes {
+		display: block;
+		font-size: 12px;
+		margin: 2px 0;
+	}
+
 	#account-text {
 		overflow: hidden;
 		text-wrap: nowrap;
@@ -63,12 +69,13 @@
 <x-formatted-text id="body" class="scroll"></x-formatted-text>
 
 <div class="button-pane">
-	<!-- todo[medium] show pob value without need to hover -->
 	<div>
 		<x-tooltip-button id="weight-value"></x-tooltip-button>
 		<x-tooltip-button id="build-value" class="pob"></x-tooltip-button>
 		<x-tooltip-button id="craft-value" class="pob"></x-tooltip-button>
 	</div>
+	<x-formatted-text id="build-changes"
+					  title="What equipping this item changes, by PoB; the Build value is made of these. A resistance set to Ignore isn't shown."></x-formatted-text>
 	<div>
 		<x-tooltip-button id="price"></x-tooltip-button>
 	</div>

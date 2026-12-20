@@ -448,7 +448,9 @@ class UnifiedQueryParams {
 		return unifiedQueryParams;
 	}
 
-	static async fromModWeights(baseUnifiedQueryParams, minValue, modWeights) {
+	// `minimums` are [{id, min}] with trade stat ids, see `pobApi.queryMinimums`. Each replaces
+	// the 'and' entry of its stat, or removes it if `min` is 0; null leaves the entries as is.
+	static async fromModWeights(baseUnifiedQueryParams, minValue, modWeights, minimums = null) {
 		let unifiedQueryParams = baseUnifiedQueryParams.copy;
 		unifiedQueryParams.minValue = minValue;
 		unifiedQueryParams.weightEntries = await Promise.all(modWeights.map(async modWeight => {
@@ -456,6 +458,18 @@ class UnifiedQueryParams {
 			let weight = modWeight.weight * (modWeight.invert ? -1 : 1);
 			return new Entry(property.text, weight);
 		}));
+		if (minimums) {
+			let withTexts = (await Promise.all(minimums.map(async minimum =>
+				({...minimum, text: (await apiConstants.propertyById(minimum.id))?.text}))))
+				.filter(minimum => minimum.text);
+			unifiedQueryParams.andEntries = [
+				...unifiedQueryParams.andEntries.filter(entry =>
+					withTexts.every(minimum => minimum.text !== entry.propertyText)),
+				...withTexts
+					.filter(minimum => minimum.min > 0)
+					.map(minimum => new Entry(minimum.text, minimum.min)),
+			];
+		}
 		return unifiedQueryParams;
 	}
 

@@ -14,7 +14,7 @@
     "weights2": [
       {
         "name": "TotalEHP",
-        "percentWeight": 0.5,
+        "percentWeight": 0.6,
         "flatWeight": 0,
         "flatWeightType": false
       },
@@ -37,32 +37,8 @@
         "flatWeightType": false
       },
       {
-        "name": "FireResistTotal",
-        "percentWeight": 0,
-        "flatWeight": 0.05,
-        "flatWeightType": true
-      },
-      {
-        "name": "ColdResistTotal",
-        "percentWeight": 0,
-        "flatWeight": 0.05,
-        "flatWeightType": true
-      },
-      {
-        "name": "LightningResistTotal",
-        "percentWeight": 0,
-        "flatWeight": 0.05,
-        "flatWeightType": true
-      },
-      {
-        "name": "ChaosResistTotal",
-        "percentWeight": 0,
-        "flatWeight": 0.07,
-        "flatWeightType": true
-      },
-      {
         "name": "FullDPS",
-        "percentWeight": 0.33,
+        "percentWeight": 0.4,
         "flatWeight": 0,
         "flatWeightType": false
       },
@@ -92,9 +68,22 @@
     },
     "extraMods": {
       "ignoreEs": true,
-      "equalElementalResists": true,
-      "equalChaosResist": true,
       "infiniteLeech": false
+    },
+    "needs": {
+      "fire": {
+        "mode": "fill"
+      },
+      "cold": {
+        "mode": "fill"
+      },
+      "lightning": {
+        "mode": "fill"
+      },
+      "chaos": {
+        "mode": "fill",
+        "target": 75
+      }
     }
   },
   "userId": "",

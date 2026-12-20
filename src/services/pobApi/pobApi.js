@@ -6,6 +6,7 @@ const {CustomOsScript, XPromise} = require('js-desktop-base');
 const Emitter = require('../../util/Emitter');
 const {round, deepEquality} = require('../../util/util');
 const pobConsts = require('./pobConsts');
+const Needs = require('./needs');
 
 class Script extends CustomOsScript {
 	constructor(pobPath) {
@@ -80,8 +81,10 @@ class PobApi extends Emitter {
 		this.weights2 = [];
 		this.options = {};
 		this.extraMods = {};
+		this.needs = {};
 		this.cache = {};
 		this.script = null;
+		this.resistModsPromise = null;
 	}
 
 	setParams({
@@ -90,11 +93,13 @@ class PobApi extends Emitter {
 		          weights2 = this.weights2,
 		          options = this.options,
 		          extraMods = this.extraMods,
+		          needs = this.needs,
 	          } = {}) {
 		if (pobPath === this.pobPath && buildPath === this.buildPath &&
 			deepEquality(weights2, this.weights2) &&
 			deepEquality(options, this.options) &&
-			deepEquality(extraMods, this.extraMods))
+			deepEquality(extraMods, this.extraMods) &&
+			deepEquality(needs, this.needs))
 			return;
 
 		let clearCache = pobPath !== this.pobPath || buildPath !== this.buildPath;
@@ -104,6 +109,9 @@ class PobApi extends Emitter {
 		this.weights2 = weights2;
 		this.options = options;
 		this.extraMods = extraMods;
+		// a copy, so that a later change of the caller's object is noticed
+		this.needs = JSON.parse(JSON.stringify(needs || {}));
+		this.resistModsPromise = null;
 
 		// restart to cancel pending requests
 		if (clearCache || !this.script || this.script.pendingResponses.length || this.script.cleared)
@@ -115,6 +123,7 @@ class PobApi extends Emitter {
 	async restart(clearCache = true) {
 		if (clearCache)
 			this.cache = {};
+		this.resistModsPromise = null;
 		await this.script?.clear();
 		if (this.pobPath && this.buildPath) {
 			this.script = new Script(this.pobPath);
@@ -153,24 +162,52 @@ class PobApi extends Emitter {
 			}[v] || null));
 	}
 
-	queryBuildStats() {
+	// the build as items are valued against, i.e. with ignored resistances at their goal
+	async queryBuildStats() {
+		return this.queryBuildStatsWith(await this.extraModStrings());
+	}
+
+	// the build as it is
+	queryBaseBuildStats() {
+		return this.queryBuildStatsWith(this.baseExtraModStrings);
+	}
+
+	queryBuildStatsWith(extraMods) {
 		return this.send({
 			cmd: 'queryBuildStats',
-			extraMods: this.extraModStrings,
+			extraMods,
 		})
 			.then(JSON.parse)
 			.then(obj => obj || {})
 			.catch(() => ({}));
 	}
 
-	evalItem(item, copyRunesAndAnoint = false) {
+	// for the build as it is: where each resistance is, and how far from its goal
+	async queryNeeds() {
+		return Needs.status(this.needs, await this.queryBaseBuildStats());
+	}
+
+	// What an item of `type` has to bring for the resistances that must be covered, as
+	// [{key, id, min}] with the trade site's stat ids; null if PoB can't tell.
+	async queryMinimums(type) {
+		let stats = await this.send({
+			cmd: 'emptySlotStats',
+			type: pobConsts.tradeClassToPobType(type),
+			extraMods: await this.extraModStrings(),
+		})
+			.then(JSON.parse)
+			.catch(() => null);
+		return stats && !stats.error ? Needs.minimums(this.needs, stats) : null;
+	}
+
+	async evalItem(item, copyRunesAndAnoint = false) {
 		if (!PobApi.isItemEquippable(item))
 			return Promise.reject('item is unequippable');
 		return this.send({
 			cmd: 'item',
 			text: item.replace(/[\n\r]+/g, ' \\n '),
 			copyRunesAndAnoint,
-			extraMods: this.extraModStrings,
+			extraMods: await this.extraModStrings(),
 		})
 			.then(JSON.parse)
 			.then(obj => this.parseItemTooltip(obj));
@@ -186,7 +223,7 @@ class PobApi extends Emitter {
 	}
 
 	// todo[low] rename evalItemMod
-	evalItemModSummary(type, itemMod, pluginNumber = 1) {
+	async evalItemModSummary(type, itemMod, pluginNumber = 1) {
 		// not all pseudo mods are mapped; handles the ones with 'total' in their text
 		if (itemMod.toLowerCase().endsWith('(pseudo)'))
 			itemMod = itemMod
@@ -207,7 +244,7 @@ class PobApi extends Emitter {
 			cmd: 'mod',
 			mod: itemMod,
 			type: pobConsts.tradeClassToPobType(type),
-			extraMods: this.extraModStrings,
+			extraMods: await this.extraModStrings(),
 		})
 			.then(JSON.parse)
 			.then(obj => this.parseItemTooltip(obj))
@@ -217,7 +254,7 @@ class PobApi extends Emitter {
 			}));
 	}
 
-	getModWeights(type, includeCorrupted = true) {
+	async getModWeights(type, includeCorrupted = true) {
 		// todo[low] mod weights might be different for ring slot 1 v ring slot 2
 		return this.send({
 			cmd: 'getModWeights',
@@ -225,7 +262,7 @@ class PobApi extends Emitter {
 			includeCorrupted,
 			weights: this.weights2,
 			options: this.options,
-			extraMods: this.extraModStrings,
+			extraMods: await this.extraModStrings(),
 		})
 			.then(JSON.parse)
 			.then(response => {
@@ -249,11 +286,22 @@ class PobApi extends Emitter {
 		return Object.values(json);
 	}
 
-	get extraModStrings() {
+	// mods of a hidden item, which make PoB value items the way the config asks
+	async extraModStrings() {
+		let resistModsPromise = this.resistModsPromise ||= this.queryBaseBuildStats()
+			.then(stats => {
+				// PoB isn't ready; ask again next time
+				if (!('TotalEHP' in stats) && this.resistModsPromise === resistModsPromise)
+					this.resistModsPromise = null;
+				return Needs.hiddenMods(this.needs, stats);
+			});
+		return [this.baseExtraModStrings, ...await resistModsPromise]
+			.filter(v => v).join(' \\n ');
+	}
+
+	get baseExtraModStrings() {
 		return [
 			this.extraMods.ignoreEs ? 'maximum energy shield is 0' : '',
-			this.extraMods.equalElementalResists ? '+10000% to all elemental resistances' : '',
-			this.extraMods.equalChaosResist ? '+10000% to chaos resistance' : '',
 			this.extraMods.infiniteLeech ? [
 				'1000000000000% increased maximum recovery per life leech',
 				'1000000000000% increased maximum total life recovery per second from leech',
@@ -294,15 +342,20 @@ class PobApi extends Emitter {
 					...values.map(value => `  ${value[0]} ${round(value[1], 3)}`),
 					PobApi.colorTooltip(PobApi.cleanTooltip(slotComparison.tooltip)),
 				].filter(v => v).join('\n');
-				return {value, text};
+				return {value, text, stats: slotComparison.stats};
 			})
 			.sort((a, b) => b.value - a.value);
 
 		let value = valueTextTuples.length ? round(valueTextTuples[0].value, 3) : 0;
 		let title = `${obj.name} @bold,pink ${value}`;
+		// what equipping it in the best slot changes, e.g. '+10.6% hit pool'
+		let changes = valueTextTuples.length ?
+			Needs.changes(obj.baseStats, valueTextTuples[0].stats, this.weights2) : null;
 
 		return {
 			value,
+			changes,
+			changesText: changes ? Needs.changesText(changes) : '',
 			text: [
 				title,
 				...valueTextTuples.map(valueTextTuple => valueTextTuple.text),

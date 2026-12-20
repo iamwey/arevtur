@@ -14,20 +14,76 @@
 		width: 60px;
 	}
 
-	:is(#effective-health-weight, #total-life-weight, #total-mana-weight, #mana-regen-weight)::part(input) {
-		background-color: var(--colored-text-background-blue)
+	#needs {
+		display: grid;
+		grid-template-columns: repeat(2, max-content) 160px repeat(3, max-content);
+		gap: 4px 12px;
+		align-items: center;
+		margin: 8px 0;
 	}
 
-	:is(#elemental-resist-weight, #chaos-resist-weight)::part(input) {
-		background-color: var(--colored-text-background-orange)
+	.need-bar {
+		position: relative;
+		height: 8px;
+		background: var(--non-interactable-back);
+		border: 1px solid var(--interactable-border);
 	}
 
-	#damage-weight::part(input) {
-		background-color: var(--colored-text-background-red)
+	.need-fill {
+		position: absolute;
+		left: 0;
+		top: 0;
+		bottom: 0;
+		background: var(--colored-text-orange);
 	}
 
-	.attribute-weight::part(input) {
-		background-color: var(--colored-text-background-light-green)
+	.need-fill.reached {
+		background: var(--colored-text-light-green);
+	}
+
+	/* where the goal is, if that isn't the end of the bar */
+	.need-goal {
+		position: absolute;
+		top: -3px;
+		bottom: -3px;
+		width: 2px;
+		background: var(--primary);
+	}
+
+	.need-status.short {
+		color: var(--colored-text-orange);
+	}
+
+	.need-status.reached {
+		color: var(--colored-text-light-green);
+	}
+
+	#balance-row {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin: 8px 0;
+	}
+
+	#balance {
+		width: 220px;
+		padding: 0;
+		border: 0;
+		background: none;
+		accent-color: var(--colored-text-pink);
+	}
+
+	#balance-stats {
+		font-size: 12px;
+	}
+
+	details {
+		margin: 8px 0;
+	}
+
+	summary {
+		cursor: pointer;
+		user-select: none;
 	}
 </style>
 
@@ -37,35 +93,42 @@
 	<x-path-select id="build-path" extension="xml"
 				   placeholder="Select PoB Build"></x-path-select>
 	<button id="reload" title="Click this if you've tweaked your build in PoB">Reload Build</button>
-	<button id="reset" title="Reset weights to default values. Can't be undone.">Reset</button>
+	<button id="reset" title="Reset the settings below to their defaults. Can't be undone.">Reset</button>
 	<div class="tour-pob-configs">
-		<x-arrangeable-list id="weights"></x-arrangeable-list>
-		<div class="version-1">
-			<label title="">
-				Include Eldritch Mods
-				<input id="include-eldritch-check" type="checkbox">
-			</label>
-			<label title="">
-				Include Influence Mods
-				<input id="include-influence-check" type="checkbox">
-			</label>
-			<label title="">
-				Include Talisman Mods
-				<input id="include-talisman-check" type="checkbox">
-			</label>
+		<!-- one row per resistance, see InputBuild.js -->
+		<div id="needs"></div>
+		<div id="balance-row"
+			 title="What you want more of. An item's Build value is how much better it makes the build in percent, by this blend of damage and survival.">
+			<span>Damage</span>
+			<input id="balance" type="range" min="5" max="95" step="1">
+			<span>Survival</span>
+			<span id="balance-text"></span>
+			<span id="balance-stats"></span>
 		</div>
+		<details id="advanced">
+			<summary title="The PoB stats behind the slider, and any other PoB stat you want to count. Resistances don't belong here; they're counted through the hit pool, as set above.">
+				Advanced: weights per PoB stat
+			</summary>
+			<x-arrangeable-list id="weights"></x-arrangeable-list>
+			<div class="version-1">
+				<label title="">
+					Include Eldritch Mods
+					<input id="include-eldritch-check" type="checkbox">
+				</label>
+				<label title="">
+					Include Influence Mods
+					<input id="include-influence-check" type="checkbox">
+				</label>
+				<label title="">
+					Include Talisman Mods
+					<input id="include-talisman-check" type="checkbox">
+				</label>
+			</div>
+		</details>
 		<div>
 			<label title="Exclude ES from Effective Hit Pool">
 				Ignore ES
 				<input id="ignore-es-check" type="checkbox">
-			</label>
-			<label title="Exclude uncapped elemental resits from Effective Hit pool calculations. Elemental resist weights will still apply.">
-				Equal elemental resists
-				<input id="equal-elemental-resists-check" type="checkbox">
-			</label>
-			<label title="Exclude uncapped chaos resits from Effective Hit pool calculations. Chaos resist weight will still apply.">
-				Equal chaos resists
-				<input id="equal-chaos-resist-check" type="checkbox">
 			</label>
 			<label title="PoB 2 does not calculate leech correctly otherwise.">
 				Infinite leech

@@ -314,6 +314,18 @@ while true do
             returnRespond(dkjson.encode({ error = 'Could not find slot for type', details = args.type }))
         end
 
+    elseif args.cmd == 'emptySlotStats' then
+        -- given an item type, the build's stats with the slot of that type emptied; i.e. what a
+        -- replacement has to make up for
+        loadExtraMods(args.extraMods)
+        local slot = build.itemsTab.slots[typeToSlotName(args.type)]
+        if slot then
+            local calcFunc = build.calcsTab:GetMiscCalculator()
+            returnRespond(dkjson.encode(shallow(calcFunc({ repSlotName = slot.slotName }))))
+        else
+            returnRespond(dkjson.encode({ error = 'Could not find slot for type', details = args.type }))
+        end
+
     elseif args.cmd == 'getModWeights' then
         -- given an item type and other params, generate a search query for replacing the currently
         -- equipped item of that type

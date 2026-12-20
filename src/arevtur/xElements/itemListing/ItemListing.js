@@ -58,6 +58,7 @@ customElements.define(name, class extends XElement {
 			expandedValues.map(([name, value]) => `${round(value, 1)} ${name}`).join(' + ') : '';
 		this.$('#build-value').text = `Build: ${(await itemData.buildValuePromise).value}`;
 		this.$('#build-value').tooltip = (await itemData.buildValuePromise).text;
+		this.$('#build-changes').text = (await itemData.buildValuePromise).changesText || '';
 		this.$('#craft-value').text = `Craft: ${(await itemData.craftValuePromise).value}`;
 		this.$('#craft-value').tooltip = (await itemData.craftValuePromise).text;
 		this.$('#price').text = (await itemData.pricePromise).priceSummary;

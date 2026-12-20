@@ -308,7 +308,9 @@ customElements.define(name, class extends XElement {
 			// importing nothing would just wipe the current weights
 			if (!modWeights.length)
 				throw new Error('PoB found no mods that improve this build');
-			return await UnifiedQueryParams.fromModWeights(this.unifiedQueryParams, minValue, modWeights);
+			// for resistances set to 'must have', what an item in this slot has to bring
+			let minimums = await pobApi.queryMinimums(this.type);
+			return await UnifiedQueryParams.fromModWeights(this.unifiedQueryParams, minValue, modWeights, minimums);
 		} catch (e) {
 			console.warn('PoB import', e);
 			button.classList.add('invalid');
