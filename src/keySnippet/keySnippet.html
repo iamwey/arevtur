@@ -2,25 +2,156 @@
 	@import '../themeStyle.css';
 	@import '../sharedStyle.css';
 
-	body {
-		border: 1px solid var(--interactable-primary);
-		margin: 2px;
+	html, body {
+		margin: 0;
+		overflow: hidden;
 	}
 
-	body.locked {
+	/* fills the window; the window is sized to #content */
+	#card {
+		box-sizing: border-box;
+		height: 100vh;
+		overflow: hidden;
+		border: 1px solid var(--interactable-primary);
+		font-size: 13px;
+		line-height: 1.35;
+	}
+
+	/* only a card that is taller than the window may get scrolls */
+	#card.scrolls {
+		overflow-y: auto;
+	}
+
+	#content {
+		padding: 8px 10px;
+	}
+
+	body.pinned #card {
 		border-color: var(--interactable-focus-border);
 	}
 
-	#container {
-		display: block;
-		max-height: 100%;
-		overflow: auto;
-		font-size: 14px;
+	#name {
+		font-size: 15px;
+		font-weight: bold;
 	}
 
-	#container > x-formatted-text {
+	.muted, .range, #footer, #affixes, #meta {
+		color: var(--non-interactable-border);
+	}
+
+	.section {
+		margin-top: 8px;
+		padding-top: 6px;
+		border-top: 1px solid var(--interactable-border);
+	}
+
+	.label {
+		font-weight: bold;
+		margin-bottom: 2px;
+	}
+
+	x-formatted-text {
 		display: block;
-		padding: 8px;
+	}
+
+	.flag {
+		margin-left: 6px;
+		font-size: 11px;
+		border: 1px solid;
+		border-radius: 3px;
+		padding: 0 3px;
+	}
+
+	.open {
+		margin-left: 8px;
+	}
+
+	#mods {
+		margin-top: 4px;
+	}
+
+	.mod {
+		display: flex;
+		gap: 6px;
+		margin-top: 2px;
+	}
+
+	.badge {
+		flex: none;
+		width: 52px;
+		text-align: center;
+		font-size: 11px;
+		border: 1px solid var(--interactable-border);
+		border-radius: 3px;
+		align-self: flex-start;
+	}
+
+	.badge.empty {
+		border-color: transparent;
+	}
+
+	.mod.prefix .badge {
+		color: var(--colored-text-blue);
+		border-color: var(--colored-text-blue);
+	}
+
+	.mod.suffix .badge {
+		color: var(--colored-text-orange);
+		border-color: var(--colored-text-orange);
+	}
+
+	.range {
+		margin-left: 6px;
+		font-size: 11px;
+	}
+
+	#build-value {
+		font-size: 11px;
+	}
+
+	#build-details summary, #build-price-more summary {
+		cursor: pointer;
+		font-size: 11px;
+	}
+
+	#build-price-more {
+		margin-top: 4px;
+	}
+
+	#build-price-market {
+		font-size: 12px;
+	}
+
+	#build-price button {
+		display: block;
+		margin-top: 4px;
+		font-size: 12px;
+		cursor: pointer;
+	}
+
+	#build-price-note, #build-price-wait, #build-price-follow-note {
+		font-size: 11px;
+	}
+
+	#build-price-follow-row {
+		display: block;
+		margin-top: 6px;
+		font-size: 12px;
+		cursor: pointer;
+	}
+
+	#build-price-follow-row.hidden {
+		display: none;
+	}
+
+	#build-price-report {
+		margin-top: 4px;
+		font-size: 12px;
+	}
+
+	#footer {
+		margin-top: 8px;
+		font-size: 11px;
 	}
 </style>
 
@@ -28,7 +159,62 @@
 	require('../arevtur/xElements/import');
 </script>
 
-<div id="container"></div>
+<div id="card"><div id="content">
+	<div id="name"></div>
+	<div id="base"></div>
+	<div id="meta"></div>
+
+	<div class="section">
+		<div class="label">Price</div>
+		<div id="prices"></div>
+		<div id="price-status" class="muted"></div>
+		<div id="build-price" class="hidden">
+			<x-formatted-text id="build-price-text"></x-formatted-text>
+			<div id="build-price-note" class="muted"></div>
+			<button id="build-price-button" class="hidden"
+					title="Searches the trade site for instant buyout listings. Where the market of this item type was learned: once for listings that score like this item, and once for listings that are at least as good in every mod. Where it was not: listings best for your build at a few price limits. Then looks again at listings seen earlier, to learn which sell; that takes no search."></button>
+			<details id="build-price-more" class="hidden">
+				<summary class="muted">Price data</summary>
+				<x-formatted-text id="build-price-market"></x-formatted-text>
+				<button id="build-price-forbuild" class="hidden"
+						title="Searches for the listings that are best for your build at a few price limits, to say what an item as good as this one costs your build to buy."></button>
+				<button id="build-price-learn"
+						title="Takes a sample of the newest listings of this item type in every price range and works out which stats go with a higher price and how far apart items of one kind are priced. After that every item of this type has a sale price as soon as you copy it, without a search."></button>
+				<button id="build-price-test"
+						title="Searches every price limit again. Then prices the listings that came just after the ones used for the estimate, and compares with what they ask."></button>
+				<label id="build-price-follow-row" class="hidden"
+					   title="Asks the trade site about the listings the market was learned from again, about 1, 6, 24 and 72 hours after they were seen, while Arevtur is open: still there, and at what price? It takes no search, only requests for listings, a few a minute. Arevtur makes them without you asking at that moment, so it is off until you turn it on.">
+					<input type="checkbox" id="build-price-follow"> Follow the sampled listings to learn what sells
+				</label>
+				<div id="build-price-follow-note" class="muted hidden"></div>
+				<x-formatted-text id="build-price-report"></x-formatted-text>
+			</details>
+			<div id="build-price-wait" class="muted"></div>
+		</div>
+	</div>
+
+	<div id="build-section" class="section hidden">
+		<div class="label">To your build</div>
+		<div id="build-status" class="muted">Asking PoB…</div>
+		<div id="build-result" class="hidden">
+			<x-formatted-text id="build-changes"></x-formatted-text>
+			<div id="build-value" class="muted"
+				 title="How much better the build gets by PoB, by the damage and survival weights set in Arevtur. 1 is a 1% better build."></div>
+			<details id="build-details">
+				<summary class="muted">PoB details</summary>
+				<x-formatted-text id="build-text"></x-formatted-text>
+			</details>
+		</div>
+	</div>
+
+	<div id="mods-section" class="section hidden">
+		<div class="label">Modifiers</div>
+		<div id="affixes"></div>
+		<div id="mods"></div>
+	</div>
+
+	<div id="footer"></div>
+</div></div>
 
 <script type="module">
 	require('../services/logging');
@@ -38,37 +224,84 @@
 	const Pricer = require('../services/pricer/Pricer');
 	const Pricer2 = require('../services/pricer/Pricer2');
 	const pobApi = require('../services/pobApi/pobApi');
-	const appData = require('../services/appData');
-	const {XElement} = require('xx-element');
-	const {sleep, updateElementChildren} = require('../util/util');
+	const {sleep} = require('../util/util');
+	const ItemCard = require('./itemCard');
+	const buildPriceCheck = require('../services/priceCurve/buildPriceCheck');
 
 	const $ = document.querySelector.bind(document);
+	// how long the card stays when the mouse doesn't go to it, and after the mouse left it
+	const STAY_AFTER_SHOW = 4000;
+	const STAY_AFTER_LEAVE = 1000;
 
 	let slashType = name =>
 		keySender.strings([keySender.TYPE, '{ctrl}{shift}{enter}/' + name + '{enter}']);
 
+	// The card stays while it's pinned or the mouse is on it.
+	let pinned = false;
+	let hovered = false;
+	let hideTimer;
+
+	// The height the window needs to show all of the card; 2 for the border. Measured without a
+	// scrollbar, which makes long lines wrap.
+	let cardHeight = () => {
+		$('#card').style.overflow = 'hidden';
+		let height = Math.ceil($('#content').getBoundingClientRect().height) + 2;
+		$('#card').style.overflow = '';
+		return height;
+	};
+
+	// The card scrolls only when the window can't be as tall as it, never while the window is
+	// still following a card that grew.
+	let updateScrolling = () => $('#card').classList.toggle('scrolls', cardHeight() > window.innerHeight);
+	window.addEventListener('resize', updateScrolling);
+
+	// asks for a window that fits the card: 'show' next to the mouse, 'resize' in place
+	let fitWindow = async request => {
+		await ipcRenderer.invoke('key-snippet', request, cardHeight());
+		// for a window that was already as tall as it may be, there is no resize event
+		setTimeout(updateScrolling, 150);
+	};
+
+	let close = () => {
+		clearTimeout(hideTimer);
+		// a hidden window isn't told that the mouse left it
+		hovered = false;
+		ipcRenderer.invoke('key-snippet', 'close');
+	};
+
+	let hideAfter = duration => {
+		clearTimeout(hideTimer);
+		if (!pinned && !hovered)
+			hideTimer = setTimeout(close, duration);
+	};
+
+	let setPinned = value => {
+		pinned = value;
+		$('body').classList.toggle('pinned', pinned);
+		$('#footer').textContent = pinned ?
+			'Pinned. Click to unpin, right-click to close.' :
+			'Click to pin, right-click to close.';
+		if (pinned)
+			clearTimeout(hideTimer);
+	};
+
+	let itemCard = new ItemCard($('#card'), {
+		getPrices: itemText => (configForRenderer.config.version2 ? Pricer2 : Pricer).getPrices(itemText),
+		evalItem: itemText => pobApi.evalItem(itemText),
+		onChange: () => fitWindow('resize'),
+		priceCheck: buildPriceCheck,
+	});
+
 	let processClipboard = itemText => {
-		console.debug('processClipboard:', itemText);
-		if (!itemText) return;
-		let P = configForRenderer.config.version2 ? Pricer2 : Pricer;
-		let promises = [...P.getPrices(itemText), pobApi.evalItem(itemText).then(output => output.text)];
-
-		updateElementChildren($('#container'), promises,
-			() => document.createElement('x-formatted-text'),
-			async (el, i, promise) => {
-				el.text = 'pending';
-				el.classList.remove('hidden');
-				try {
-					el.text = (await promise);
-				} catch (e) {
-					el.classList.add('hidden');
-					console.debug(e);
-				}
-			});
-
-		console.debug('show');
-		$('body').classList.remove('locked');
-		ipcRenderer.invoke('key-snippet', 'show');
+		// Ctrl+C in the game without an item under the mouse leaves whatever was copied before
+		if (!itemText || !itemCard.show(itemText))
+			return;
+		setPinned(false);
+		// the card moves next to the mouse
+		hovered = false;
+		$('#card').scrollTop = 0;
+		fitWindow('show');
+		hideAfter(STAY_AFTER_SHOW);
 	};
 
 	let windowCheck = async () => {
@@ -78,28 +311,30 @@
 		return ['path of exile', 'path of exile 2'].includes(title);
 	};
 
-	let addPoeShortcutListener = (key, shift, handler, ignoreWindow = false) =>
-		keyHook.addShortcut(shift ? '{ctrl}{shift}' : '{ctrl}', key, async () => {
-			console.debug('Key received', key);
-			if (ignoreWindow || await windowCheck())
+	let addPoeShortcutListener = (modifiers, key, handler) =>
+		keyHook.addShortcut(modifiers, key, async () => {
+			console.debug('Key received', modifiers, key);
+			if (await windowCheck())
 				handler();
 			else
 				console.debug('PoE window not focused.');
 		});
 
+	// the game copies the item under the mouse; wait for it
+	let readCopiedItem = async () => {
+		let oldClipboard = electronClipboard.readText();
+		let clipboard = oldClipboard;
+		for (let i = 0; i < 20 && oldClipboard === clipboard; i++, clipboard = electronClipboard.readText())
+			await sleep(10);
+		processClipboard(clipboard);
+	};
+
 	let init = () => {
 		// todo[low] key sending seems to freeze the machine on linux
-		addPoeShortcutListener('h', true, () => slashType('hideout'));
-		addPoeShortcutListener('c', false, async () => {
-			let oldClipboard = electronClipboard.readText();
-			let clipboard = oldClipboard;
-			let i;
-			for (i = 0; i < 20 && oldClipboard === clipboard; i++, clipboard = electronClipboard.readText())
-				await sleep(10);
-			console.debug('slept for ', i * 10);
-			if (clipboard)
-				processClipboard(clipboard);
-		});
+		addPoeShortcutListener('{ctrl}{shift}', 'h', () => slashType('hideout'));
+		addPoeShortcutListener('{ctrl}', 'c', readCopiedItem);
+		// the game's detailed copy, with mod tiers and roll ranges
+		addPoeShortcutListener('{ctrl}{alt}', 'c', readCopiedItem);
 
 		setupPobApi();
 		configForRenderer.addListener('change', config => setupPobApi());
@@ -108,10 +343,28 @@
 
 	let setupPobApi = () => pobApi.setParams(configForRenderer.config.buildParams);
 
-	document.addEventListener('mousedown', e => {
-		$('body').classList.add('locked');
-		ipcRenderer.invoke('key-snippet', e.button ? 'close' : 'prevent-close')
+	// mousemove too: the card can come up under a mouse that then doesn't enter it
+	['mouseenter', 'mousemove'].forEach(type => document.documentElement.addEventListener(type, () => {
+		hovered = true;
+		clearTimeout(hideTimer);
+	}));
+	document.documentElement.addEventListener('mouseleave', () => {
+		hovered = false;
+		hideAfter(STAY_AFTER_LEAVE);
 	});
+	document.addEventListener('mousedown', e => {
+		let card = $('#card');
+		if (e.button)
+			close();
+		else if (e.clientX >= card.clientLeft + card.clientWidth)
+			// the scroll bar
+			return;
+		else
+			// opening the PoB details or pressing a button keeps the card; any other click switches the pin
+			setPinned(e.target.closest('summary, button') ? true : !pinned);
+	});
+	document.addEventListener('contextmenu', e => e.preventDefault());
 
+	setPinned(false);
 	init();
 </script>

@@ -31,9 +31,9 @@ class Poe2ScoutPricer {
 		let price = item.CurrentPrice;
 		return [
 			textName,
-			this.#endpointType,
-			await priceText(price),
+			`@bold,pink ${await priceText(price)}`,
 			price < 1 ? round(1 / price, 2) + ' : 1ex' : '',
+			`from poe2scout: ${this.#endpointType.join(', ').toLowerCase()}`,
 		].filter(v => v).join('\n');
 	}
 }
