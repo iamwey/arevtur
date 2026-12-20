@@ -42,6 +42,7 @@ customElements.define(name, class extends XElement {
 			suffix: {},
 			linked: {boolean: true},
 			uncorrupted: {boolean: true},
+			instantBuyout: {boolean: true},
 			nonUnique: {boolean: true},
 			/* influences array */
 		};
@@ -108,6 +109,10 @@ customElements.define(name, class extends XElement {
 		});
 		this.$('#uncorrupted-check').addEventListener('change', () => {
 			this.uncorrupted = this.$('#uncorrupted-check').checked;
+			this.emit('change');
+		});
+		this.$('#instant-buyout-check').addEventListener('change', () => {
+			this.instantBuyout = this.$('#instant-buyout-check').checked;
 			this.emit('change');
 		});
 		this.$('#non-unique-check').addEventListener('change', () => {
@@ -269,6 +274,10 @@ customElements.define(name, class extends XElement {
 
 	set uncorrupted(value) {
 		this.$('#uncorrupted-check').checked = value;
+	}
+
+	set instantBuyout(value) {
+		this.$('#instant-buyout-check').checked = value;
 	}
 
 	set nonUnique(value) {

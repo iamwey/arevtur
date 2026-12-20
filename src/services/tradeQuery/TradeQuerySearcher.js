@@ -8,6 +8,11 @@ class TradeQueryItemSearcher {
 	#queued = [];
 	#rateLimiter = new TradeQueryRateLimiter();
 
+	// {until, restricted} of the rate limit delay being waited for; until is 0 when not waiting
+	get rateLimitWait() {
+		return {until: this.#rateLimiter.waitingUntil, restricted: this.#rateLimiter.restricted};
+	}
+
 	get(version2, league, sessionId, stopObj, apiQuery) {
 		let promise = new XPromise();
 		this.#queued.push({version2, league, sessionId, stopObj, apiQuery, promise});
@@ -29,12 +34,24 @@ class TradeQueryItemSearcher {
 				continue;
 			}
 
-			let response = await TradeQueryItemSearcher.#makeRequest(queueObj);
-			this.#rateLimiter.handleResponseHeaders(response);
+			let json;
+			let rateLimited = false;
+			try {
+				let response = await TradeQueryItemSearcher.#makeRequest(queueObj);
+				this.#rateLimiter.handleResponseHeaders(response);
+				rateLimited = true;
+				json = await response.json();
+			} catch (e) {
+				// e.g. no connection. Left uncaught, the searcher would stay active and never search again.
+				if (!rateLimited)
+					this.#rateLimiter.cancel();
+				json = {error: {message: `The trade site request failed: ${e.message}`}};
+			}
 
-			let json = await response.json();
-			if (json.error)
+			if (json?.error)
 				queueObj.promise.reject(json.error);
+			else if (!Array.isArray(json?.result))
+				queueObj.promise.reject({message: 'The trade site answered without a result list.'});
 			else
 				queueObj.promise.resolve(json);
 		}

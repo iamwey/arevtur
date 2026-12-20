@@ -26,6 +26,11 @@
 		flex: 1;
 	}
 
+	#results-status {
+		margin-top: 8px;
+		padding: 2px 5px;
+	}
+
 	progress[value="1"] {
 		display: none;
 	}
@@ -78,6 +83,8 @@
 		<!-- todo[medium] allow searching tags e.g. crafted-->
 		<input id="search-input" placeholder="search (e.g. energyshield, !evasion, !armour)" title="ctrl+f"">
 	</div>
+	<div id="results-status" class="hidden"
+	     title="What the search is doing.&#10;One Search sends several requests to the trade site: one each for instant buyout, online and any sellers, and another when a request returns nothing or the maximum of 100 listings."></div>
 	<progress id="results-progress-bar" max="1" value="1"></progress>
 </div>
 

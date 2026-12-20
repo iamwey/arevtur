@@ -53,7 +53,9 @@ class ItemData {
 		this.whisperText = tradeApiItemData.listing.whisper;
 		this.instantBuyoutFee = tradeApiItemData.listing.fee || 0;
 		this.travelHideoutToken = tradeApiItemData.listing.hideout_token;
-		this.onlineStatus = ItemData.onlineStatus(tradeApiItemData.listing.account.online, this.travelHideoutToken);
+		// a listing that was sold or taken down can still be returned, as it last was
+		this.gone = !!tradeApiItemData.gone;
+		this.onlineStatus = ItemData.onlineStatus(tradeApiItemData.listing.account.online, this.travelHideoutToken, this.gone);
 		this.date = tradeApiItemData.listing.indexed;
 		this.note = tradeApiItemData.item.note;
 		this.text = ItemData.decode64(tradeApiItemData.item.extended.text);
@@ -135,6 +137,13 @@ class ItemData {
 		this.displayLines = this.constructDisplayLines;
 	}
 
+	// for a listing the trade site doesn't return anymore
+	setGone() {
+		this.gone = true;
+		this.onlineStatus = ItemData.onlineStatus(undefined, undefined, true);
+		this.displayLines = this.constructDisplayLines;
+	}
+
 	// The trade api has been moving mod lists from strings to `{description, ...}` objects, one
 	// list at a time (explicit mods, then pseudo mods); accept either for all of them.
 	static modTexts(mods) {
@@ -178,7 +187,9 @@ class ItemData {
 		return {price, priceSummary, priceBreakdown};
 	}
 
-	static onlineStatus(onlineObj, travelHideoutToken) {
+	static onlineStatus(onlineObj, travelHideoutToken, gone = false) {
+		if (gone)
+			return 'gone';
 		if (travelHideoutToken)
 			return 'instant buyout';
 		if (!onlineObj)
@@ -221,6 +232,7 @@ class ItemData {
 		let onlineStatusColor = {
 			'instant buyout': '@light-green',
 			offline: '@orange',
+			gone: '@bold,red',
 		}[this.onlineStatus] || '@blue';
 
 		return [

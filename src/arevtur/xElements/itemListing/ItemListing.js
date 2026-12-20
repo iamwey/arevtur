@@ -63,9 +63,10 @@ customElements.define(name, class extends XElement {
 		this.$('#price').text = (await itemData.pricePromise).priceSummary;
 		this.$('#price').tooltip = (await itemData.pricePromise).priceBreakdown;
 
-		this.$('#direct-whisper').classList.toggle('hidden', !itemData.directWhisperToken);
+		this.classList.toggle('gone', !!itemData.gone);
+		this.$('#direct-whisper').classList.toggle('hidden', !itemData.directWhisperToken || !!itemData.gone);
 		this.$('#copy-whisper').classList.toggle('hidden', !itemData.whisperText);
-		this.$('#travel-hideout').classList.toggle('hidden', !itemData.travelHideoutToken);
+		this.$('#travel-hideout').classList.toggle('hidden', !itemData.travelHideoutToken || !!itemData.gone);
 
 		this.$('#debug').text = itemData.queryNotes[0];
 		this.$('#debug').tooltip = itemData.queryNotes.join('\n');
@@ -95,7 +96,7 @@ customElements.define(name, class extends XElement {
 			return;
 		let oldPrice = this.itemData_.pricePromise.resolved.price;
 		await this.refresh();
-		if (this.itemData_.pricePromise.resolved.price === oldPrice)
+		if (!this.itemData_.gone && tokenGetter() && this.itemData_.pricePromise.resolved.price === oldPrice)
 			await this.directWhisper(buttonEl, tokenGetter());
 	}
 
@@ -121,8 +122,18 @@ customElements.define(name, class extends XElement {
 		TradeQuery.itemGetter.clearCache(this.itemData_.id);
 		let itemGetterDataPromise = TradeQuery.itemGetter.get(configData.config.version2, configData.config.sessionId, {}, this.itemData_.queryId, this.itemData_.id);
 		TradeQuery.itemGetter.flush();
-		let itemGetterData = await itemGetterDataPromise;
-		this.itemData_.refresh(itemGetterData);
+		let itemGetterData;
+		try {
+			itemGetterData = await itemGetterDataPromise;
+		} catch (e) {
+			// the trade site leaves out a listing that is gone
+			if (e !== 'missing from response')
+				throw e;
+		}
+		if (itemGetterData)
+			this.itemData_.refresh(itemGetterData);
+		else
+			this.itemData_.setGone();
 		await this.setItemData(this.itemData_);
 		this.setButtonColor(this.$('#direct-whisper'), '');
 		this.setButtonColor(this.$('#travel-hideout'), '');

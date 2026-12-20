@@ -64,6 +64,8 @@
 
 	$('x-inputs').addEventListener('progress', e =>
 		$('x-results').updateItemsProgress(e.detail.ratio, e.detail.itemCount));
+	$('x-inputs').addEventListener('status', e =>
+		$('x-results').updateStatus(e.detail.text, e.detail.state));
 	$('x-inputs').addEventListener('add-items', e => {
 		if (e.detail.clear)
 			$('x-results').clearItems();

@@ -19,6 +19,17 @@ class TradeQuery {
 		this.progressStream = new Stream();
 		this.errorStream = new Stream();
 		this.stopObj = {};
+		// what the query has done so far, for showing it to the user
+		this.status = {
+			searchesStarted: 0,
+			searchesAnswered: 0,
+			searchesFailed: 0,
+			listingsExpected: 0,
+			listingsReceived: 0,
+			listingsFailed: 0,
+			errors: [],
+			finishedAt: 0,
+		};
 	}
 
 	getQuery(overrides) {
@@ -40,7 +51,28 @@ class TradeQuery {
 
 	start() {
 		console.debug('Trade query start');
-		this.writeItemsToStream().then(() => this.itemStream.done());
+		this.writeItemsToStream()
+			.catch(e => e === TradeQuery.#ended || console.warn('Trade query error', e))
+			.then(() => {
+				this.status.finishedAt = Date.now();
+				this.#statusChanged('Finished.');
+				this.itemStream.done();
+			});
+	}
+
+	// lets listeners of the progressStream know that this.status changed
+	#statusChanged(text) {
+		this.progressStream.write({text, queriesComplete: 0, queriesTotal: 0, itemCount: 0});
+	}
+
+	#recordError(e, statusCounter) {
+		this.status[statusCounter]++;
+		// the strings are 'stopped', which is the user's doing, and a listing that is gone by the time
+		// it is fetched
+		if (typeof e !== 'string')
+			this.status.errors.push(e?.message || JSON.stringify(e));
+		this.errorStream.write(e);
+		this.#statusChanged('Error.');
 	}
 
 	stop() {
@@ -53,6 +85,9 @@ class TradeQuery {
 			console.debug('Trade query, start sub query', note);
 			let query = await this.getQuery(overrides);
 			let newItems = await this.queryAndParseItems(query, note, false);
+			// the search failed or was stopped, which ends the query
+			if (!newItems)
+				throw TradeQuery.#ended;
 			console.debug('Trade query, sub query received', newItems.length);
 			items = items.concat(newItems);
 			return newItems;
@@ -97,13 +132,16 @@ class TradeQuery {
 		}
 	}
 
+	// `singlePage` is true for the first 10 listings, how many of the first listings to get, or a
+	// function (ids, total) that returns the ids of the listings to get: `ids` are the up to 100
+	// the search shows, `total` is how many it found
 	async queryAndParseItems(apiQuery, note, singlePage) {
 		// todo[medium] more selective try/catch
 		try {
 			let queryNotes = [
 				['note', note],
 				['online', apiQuery.query.status.option],
-				['price', apiQuery.query.filters.trade_filters?.filters.price.max],
+				['price', apiQuery.query.filters.trade_filters?.filters.price?.max],
 				['value', apiQuery.query.stats[0]?.value?.min],
 				['defense',
 					apiQuery.query.filters.equipment_filters?.filters.ar?.min ||
@@ -112,6 +150,7 @@ class TradeQuery {
 					apiQuery.query.filters.equipment_filters?.filters.block?.min || 0],
 			].map(line => line.join(': '));
 			console.debug('Trade query, sub query', queryNotes.join(', '));
+			this.status.searchesStarted++;
 			this.progressStream.write({
 				text: 'Initial query.',
 				queriesComplete: 0,
@@ -123,10 +162,16 @@ class TradeQuery {
 			try {
 				searcherData = await TradeQuery.searcher.get(this.version2, this.league, this.sessionId, this.stopObj, apiQuery);
 			} catch (e) {
-				this.errorStream.write(e);
+				this.#recordError(e, 'searchesFailed');
 				return;
 			}
 
+			let itemIds = typeof singlePage === 'function' ?
+				singlePage(searcherData.result, searcherData.total ?? searcherData.result.length) :
+				searcherData.result.slice(0, singlePage === true ? 10 : singlePage || Infinity);
+			this.status.listingsTotal = searcherData.total ?? searcherData.result.length;
+			this.status.searchesAnswered++;
+			this.status.listingsExpected += itemIds.length;
 			this.progressStream.write({
 				text: `Searcher returned fetch ${searcherData.result.length} items`,
 				queriesComplete: 10,
@@ -134,8 +179,7 @@ class TradeQuery {
 				itemCount: searcherData.result.length,
 			});
 
-			let itemGetterDataPromises = searcherData.result
-				.slice(0, singlePage ? 10 : Infinity)
+			let itemGetterDataPromises = itemIds
 				.map(itemId => TradeQuery.itemGetter.get(this.version2, this.sessionId, this.stopObj, searcherData.id, itemId));
 			TradeQuery.itemGetter.flush();
 
@@ -144,13 +188,14 @@ class TradeQuery {
 				try {
 					itemGetterData = await itemGetterDataPromise;
 				} catch (e) {
-					this.errorStream.write(e);
+					this.#recordError(e, 'listingsFailed');
 					return null;
 				}
 				let item = new ItemData(this.version2, this.league, this.affixValueShift,
 					this.unifiedQueryParams.defenseProperties, this.priceShifts, searcherData.id, queryNotes, itemGetterData);
 				// todo[high] let users wait on pricePromise and rm this await
 				await item.pricePromise;
+				this.status.listingsReceived++;
 				this.itemStream.write([item]);
 				this.progressStream.write({
 					text: `Received item #${i}.`,
@@ -187,6 +232,7 @@ class TradeQuery {
 
 	static searcher = new TradeQuerySearcher();
 	static itemGetter = new TradeQueryItemGetter();
+	static #ended = Symbol('ended');
 
 	static async fromApiHtmlUrl(sessionId, tradeSearchUrl) {
 		tradeSearchUrl = tradeSearchUrl.replace('.com/trade', '.com/api/trade');

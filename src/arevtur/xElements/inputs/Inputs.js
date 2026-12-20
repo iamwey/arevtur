@@ -142,6 +142,8 @@ customElements.define(name, class Inputs extends XElement {
 			this.emit('add-items', {clear: false, items}));
 		this.tradeQueryQueue.addListener('progress', arg =>
 			this.emit('progress', arg));
+		this.tradeQueryQueue.addListener('status', arg =>
+			this.emit('status', arg));
 		this.tradeQueryQueue.addListener('error', error => {
 			console.error('TradeQuery error', error);
 			// The trade site treated the search as not logged in. Say so on the input instead of
@@ -163,6 +165,7 @@ customElements.define(name, class Inputs extends XElement {
 			inputSets
 				.flatMap(inputSet => inputSet.tradeQueries)
 				.forEach(tradeQuery => tradeQuery.stop());
+			this.tradeQueryQueue.updateStatus();
 		});
 		this.$('#search-in-browser-button').addEventListener('click', async () => {
 			googleAnalyticsForRenderer.emit('SearchBrowser');

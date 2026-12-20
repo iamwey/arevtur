@@ -60,6 +60,7 @@ class UnifiedQueryParams {
 	affixProperties = {};   // {prefix, suffix: 0} // todo[high] allow disabling affix properties
 	linked = false;
 	uncorrupted = false;
+	instantBuyout = false;
 	rarity = '';
 	uncrafted = false;
 	influences = [];
@@ -129,6 +130,7 @@ class UnifiedQueryParams {
 			inputElement[property] = this.affixProperties[property]);
 		inputElement.linked = this.linked;
 		inputElement.uncorrupted = this.uncorrupted;
+		inputElement.instantBuyout = this.instantBuyout;
 		inputElement.nonUnique = this.rarity === 'nonunique';
 		inputElement.influences = influenceProperties.map(influence =>
 			this.influences.includes(influence));
@@ -197,6 +199,7 @@ class UnifiedQueryParams {
 		unifiedQueryParams.affixProperties = affixProperties;
 		unifiedQueryParams.linked = inputElement.linked;
 		unifiedQueryParams.uncorrupted = inputElement.uncorrupted;
+		unifiedQueryParams.instantBuyout = inputElement.instantBuyout;
 		unifiedQueryParams.rarity = inputElement.nonUnique ? 'nonunique' : '';
 		unifiedQueryParams.influences =
 			influenceProperties.filter((_, i) => inputElement.influences[i]);
@@ -212,6 +215,8 @@ class UnifiedQueryParams {
 			'online', // in person trade
 			'any', // offline
 		];
+		if (this.instantBuyout)
+			offlineOptions = ['securable'];
 
 		let priceOptions = [];
 		let maxPrice = this.maxPrice;

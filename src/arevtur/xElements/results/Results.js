@@ -97,6 +97,15 @@ customElements.define(name, class extends XElement {
 		this.updateResultsCount();
 	}
 
+	// what the search is doing; state is '', 'busy' or 'invalid'
+	updateStatus(text, state) {
+		let status = this.$('#results-status');
+		status.textContent = text;
+		status.classList.toggle('hidden', !text);
+		status.classList.toggle('busy', state === 'busy');
+		status.classList.toggle('invalid', state === 'invalid');
+	}
+
 	updateResultsCount() {
 		this.$('#results-count').textContent = [
 			this.itemsData.shownItems.length,

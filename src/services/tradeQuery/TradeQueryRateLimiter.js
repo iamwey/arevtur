@@ -3,6 +3,9 @@ const {sleep} = require('../../util/util');
 class TradeQueryRateLimiter {
 	#nextReady = 0;
 	#responseTimes = [];
+	// for showing the user what a search is waiting for
+	waitingUntil = 0;
+	restricted = false;
 
 	#calculateRateLimitRuleDelay(ruleStr, stateStr) {
 		let rule = ruleStr.split(':');
@@ -29,19 +32,22 @@ class TradeQueryRateLimiter {
 	}
 
 	static #extractRateLimitHeaders(headers) {
+		// A header that is absent has no rules, e.g. the account's without a log in. An empty rule
+		// would turn the delay into NaN, which is no delay at all.
+		let list = name => (headers[name] || '').split(',').filter(value => value);
 		let rules = [
-			...(headers['x-rate-limit-account'] || '').split(','),
-			...(headers['x-rate-limit-ip'] || '').split(','),
+			...list('x-rate-limit-account'),
+			...list('x-rate-limit-ip'),
 		];
 		let states = [
-			...(headers['x-rate-limit-account-state'] || '').split(','),
-			...(headers['x-rate-limit-ip-state'] || '').split(','),
+			...list('x-rate-limit-account-state'),
+			...list('x-rate-limit-ip-state'),
 		];
 		return {rules, states};
 	}
 
 	#calculateRateLimitHeaderDelays({rules, states}) {
-		return rules.map((rule, i) => this.#calculateRateLimitRuleDelay(rule, states[i]));
+		return rules.map((rule, i) => this.#calculateRateLimitRuleDelay(rule, states[i] || '0:0:0'));
 	}
 
 	async waitRateLimitDelay() {
@@ -49,8 +55,11 @@ class TradeQueryRateLimiter {
 			console.error('TradeQueryRateLimiter waitRateLimitDelay() called while active request');
 		let delay = this.#nextReady - Date.now();
 		this.#nextReady = Infinity;
-		if (delay > 0)
+		if (delay > 0) {
+			this.waitingUntil = Date.now() + delay;
 			await sleep(delay);
+			this.waitingUntil = 0;
+		}
 	}
 
 	handleResponseHeaders(nodeFetchResponse) {
@@ -62,7 +71,14 @@ class TradeQueryRateLimiter {
 		let headers = Object.fromEntries(nodeFetchResponse.headers);
 		let rateLimitHeaders = TradeQueryRateLimiter.#extractRateLimitHeaders(headers);
 		let delays = this.#calculateRateLimitHeaderDelays(rateLimitHeaders);
-		let delay = Math.max(...delays);
+		// a refusal can come with nothing but the time to wait
+		let retryAfter = Number(headers['retry-after']) * 1000 || 0;
+		if (retryAfter > 0)
+			delays.push(retryAfter + 5000);
+		// the trade site is refusing requests for a while, as opposed to a limit that is merely close
+		this.restricted = retryAfter > 0 ||
+			rateLimitHeaders.states.some(state => Number(state.split(':')[2]) > 0);
+		let delay = Math.max(500, ...delays.filter(delay => !isNaN(delay)));
 		this.#nextReady = Date.now() + delay;
 	}
 

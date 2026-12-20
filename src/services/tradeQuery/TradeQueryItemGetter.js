@@ -11,6 +11,11 @@ class TradeQueryItemGetter {
 	#queued = [];
 	#rateLimiter = new TradeQueryRateLimiter();
 
+	// {until, restricted} of the rate limit delay being waited for; until is 0 when not waiting
+	get rateLimitWait() {
+		return {until: this.#rateLimiter.waitingUntil, restricted: this.#rateLimiter.restricted};
+	}
+
 	clearCache(itemId) {
 		this.#cached[itemId] = null;
 	}
@@ -36,23 +41,37 @@ class TradeQueryItemGetter {
 				continue;
 			}
 
-			let response = await TradeQueryItemGetter.#makeRequest(this.#queued[0], itemIds);
-			this.#rateLimiter.handleResponseHeaders(response);
+			let json;
+			let rateLimited = false;
+			try {
+				let response = await TradeQueryItemGetter.#makeRequest(this.#queued[0], itemIds);
+				this.#rateLimiter.handleResponseHeaders(response);
+				rateLimited = true;
+				json = await response.json();
+			} catch (e) {
+				// e.g. no connection. Left uncaught, the getter would stay active and never fetch again.
+				if (!rateLimited)
+					this.#rateLimiter.cancel();
+				json = {error: {message: `The trade site request failed: ${e.message}`}};
+			}
+			if (!json?.error && !Array.isArray(json?.result))
+				json = {error: {message: 'The trade site answered without a result list.'}};
 
-			let json = await response.json();
 			let requestObjs = this.#queued.filter(queueObj => itemIds.includes(queueObj.itemId));
 			// remove from queue after all async stuff so incoming get() calls during async stuff can share same promise
 			this.#queued = this.#queued.filter(queueObj => !itemIds.includes(queueObj.itemId));
 			if (json.error)
 				requestObjs.forEach(requestObj => requestObj.promise.reject(json.error));
 			else {
-				json.result.forEach(responseObj => {
+				// a listing that is gone can come back as null
+				let responseObjs = json.result.filter(responseObj => responseObj);
+				responseObjs.forEach(responseObj => {
 					let requestObj = requestObjs.find(requestObj => requestObj.itemId === responseObj.id);
 					requestObj.promise.resolve(responseObj);
 					this.#cached[responseObj.id] = requestObj.promise;
 				});
 				requestObjs
-					.filter(requestObj => !json.result.map(responseObj => responseObj.id).includes(requestObj.itemId))
+					.filter(requestObj => !responseObjs.map(responseObj => responseObj.id).includes(requestObj.itemId))
 					.forEach(requestObj => requestObj.promise.reject('missing from response'));
 			}
 		}
