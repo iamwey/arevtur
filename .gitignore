@@ -5,3 +5,6 @@ dist-linux
 *.iml
 lib
 git_token
+test/e2e/.copy
+test/e2e/.out
+test/e2e/local

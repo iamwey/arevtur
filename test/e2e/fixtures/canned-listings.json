@@ -1,0 +1,3048 @@
+{
+	"search": {
+		"id": "b27f5425c6c4a5188ad228bb02381123486df3554d1c2af1863fe4a30f1ee738b27f5425c6c4a5188ad228bb02381123486df3554d1c2af1863fe4a30f1ee73",
+		"result": [
+			"0b0f1322a568cc234e0b9da592d52d429159cb09f386adfb249e5249044dabaf",
+			"9fe3971ac6b01ab69964066b2494e21af113145ae4c749fc06b5889ce48c3106",
+			"f957c0b3168060bbf854680469ce4e3bc237b8c29e0ddd2911e01d1318a253d8",
+			"3e5d35da7106255b874f53c7be53f166b8aa42d51ca22f1f393a3638d6a5ea2c",
+			"4d9f9798d346b5721076d697c9d5014d6620a5a8c66e8801a53198083bdc6ca6",
+			"8db844c309fbf62b02e6bb0104f8765cab38b3e391c236edc26ef0d635624efe"
+		],
+		"total": 6
+	},
+	"items": {
+		"0b0f1322a568cc234e0b9da592d52d429159cb09f386adfb249e5249044dabaf": {
+			"id": "0b0f1322a568cc234e0b9da592d52d429159cb09f386adfb249e5249044dabaf",
+			"listing": {
+				"method": "psapi",
+				"indexed": "2026-12-15T17:39:21Z",
+				"stash": {
+					"name": "Stash",
+					"x": 5,
+					"y": 6
+				},
+				"price": {
+					"type": "~b/o",
+					"amount": 3,
+					"currency": "divine"
+				},
+				"fee": 21837,
+				"account": {
+					"name": "Seller1",
+					"online": null,
+					"lastCharacterName": "Character1",
+					"language": "ru_RU",
+					"realm": "poe2"
+				},
+				"whisper": "@Character1 Здравствуйте, хочу купить у вас Агнар Длинный меч-кровопийца за 3 divine в лиге Conquerors of Wraeclast (секция \"6\"; позиция: 6 столбец, 7 ряд)"
+			},
+			"item": {
+				"realm": "poe2",
+				"verified": true,
+				"w": 2,
+				"h": 4,
+				"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kU3dvcmRzL1VuaXF1ZS9BZ25hciIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3fc3ec385a/Agnar.png",
+				"league": "Conquerors of Wraeclast",
+				"id": "0b0f1322a568cc234e0b9da592d52d429159cb09f386adfb249e5249044dabaf",
+				"sockets": [],
+				"name": "Agnar",
+				"typeLine": "Vampiric Longsword",
+				"baseType": "Vampiric Longsword",
+				"rarity": "Unique",
+				"ilvl": 79,
+				"identified": true,
+				"note": "~b/o 3 divine",
+				"properties": [
+					{
+						"name": "[Sword|Two Hand Sword]",
+						"values": [],
+						"displayMode": 0,
+						"type": 109
+					},
+					{
+						"name": "[Physical] Damage",
+						"values": [
+							[
+								"15-25",
+								0
+							]
+						],
+						"displayMode": 0,
+						"type": 9
+					},
+					{
+						"name": "[Critical|Critical Hit] Chance",
+						"values": [
+							[
+								"11.76%",
+								1
+							]
+						],
+						"displayMode": 0,
+						"type": 12
+					},
+					{
+						"name": "Attacks per Second",
+						"values": [
+							[
+								"1.25",
+								0
+							]
+						],
+						"displayMode": 0,
+						"type": 13
+					}
+				],
+				"requirements": [
+					{
+						"name": "Level",
+						"values": [
+							[
+								"9",
+								0
+							]
+						],
+						"displayMode": 0,
+						"type": 62
+					},
+					{
+						"name": "[Strength|Str]",
+						"values": [
+							[
+								"14",
+								0
+							]
+						],
+						"displayMode": 1,
+						"type": 63
+					},
+					{
+						"name": "[Dexterity|Dex]",
+						"values": [
+							[
+								"11",
+								0
+							]
+						],
+						"displayMode": 1,
+						"type": 64
+					}
+				],
+				"grantedSkills": [
+					{
+						"name": "Grants Skill",
+						"values": [
+							[
+								"Level 18 Fangs of Agnar",
+								25
+							]
+						],
+						"displayMode": 0,
+						"icon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvQWduYXJTa2lsbCIsInJlYWxtIjoicG9lMiJ9XQ/2983e04944/AgnarSkill.png",
+						"domain": "skill",
+						"hash": "stat.skill.fangs_of_agnar"
+					}
+				],
+				"implicitMods": [
+					{
+						"description": "[LifeLeech|Leeches] 10.11% of [Physical|Physical] Damage as Life",
+						"domain": "implicit",
+						"hash": "stat.implicit.stat_55876295",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "8",
+										"max": "12"
+									}
+								]
+							}
+						]
+					}
+				],
+				"explicitMods": [
+					{
+						"description": "[Hit|Hits] with this [MartialWeapon|Weapon] have 2 to 5 Added [Cold] Damage per Player Level",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_1893592604",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "2",
+										"max": "4"
+									},
+									{
+										"min": "5",
+										"max": "7"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "+6.76% to [Critical|Critical Hit] Chance",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_518292764",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "5",
+										"max": "8"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "+19% to [CriticalDamageBonus|Critical Damage Bonus]",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_2694482655",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "10",
+										"max": "20"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "[Hit|Hits] with this Weapon Penetrate 50% Cold Resistance against Frozen Enemies",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_4154621190",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "50",
+										"max": "50"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "57% increased [Immobilised|Immobilisation] Buildup",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_330530785",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "50",
+										"max": "100"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "[LifeLeech|Life Leech] recovers based on your [Cold] damage as well as [Physical] damage",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_2578739902",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "1",
+										"max": "1"
+									}
+								]
+							}
+						]
+					}
+				],
+				"flavourText": [
+					"\"We unite under magicks older than man! Those of the First Ones,\r",
+					"and those of the Stars. With the Greatwolf's strength, blessed by \r",
+					"Agnar's runes, we will rend man's Corruption from the very earth!\"\r",
+					"- Varric, the First Thane"
+				],
+				"frameType": 3,
+				"frameTypeId": "Unique",
+				"socketedItems": [
+					{
+						"realm": "poe2",
+						"verified": true,
+						"w": 1,
+						"h": 1,
+						"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvQmxhbmtHZW0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/250ec3ed08/BlankGem.png",
+						"support": false,
+						"league": "Conquerors of Wraeclast",
+						"gemSockets": [
+							"W",
+							"W",
+							"W",
+							"W"
+						],
+						"sockets": [
+							{
+								"group": 0,
+								"type": "gem"
+							},
+							{
+								"group": 1,
+								"type": "gem"
+							},
+							{
+								"group": 2,
+								"type": "gem"
+							},
+							{
+								"group": 3,
+								"type": "gem"
+							}
+						],
+						"name": "",
+						"typeLine": "Fangs of Agnar",
+						"baseType": "Fangs of Agnar",
+						"ilvl": 0,
+						"identified": true,
+						"properties": [
+							{
+								"name": "[Attack], [Sword], [Melee], [Slam], [AoESkill|AoE], [Cold], [DurationSkill|Duration]",
+								"values": [],
+								"displayMode": 0
+							},
+							{
+								"name": "Level",
+								"values": [
+									[
+										"18",
+										0
+									]
+								],
+								"displayMode": 0,
+								"type": 5
+							},
+							{
+								"name": "Attack Damage",
+								"values": [
+									[
+										"212%",
+										0
+									]
+								],
+								"displayMode": 0
+							}
+						],
+						"requirements": [
+							{
+								"name": "Level",
+								"values": [
+									[
+										"78",
+										0
+									]
+								],
+								"displayMode": 0,
+								"type": 62
+							},
+							{
+								"name": "[Strength|Str]",
+								"values": [
+									[
+										"75",
+										0
+									]
+								],
+								"displayMode": 1,
+								"type": 63
+							},
+							{
+								"name": "[Dexterity|Dex]",
+								"values": [
+									[
+										"75",
+										0
+									]
+								],
+								"displayMode": 1,
+								"type": 64
+							}
+						],
+						"weaponRequirements": [
+							{
+								"name": "",
+								"values": [
+									[
+										"[Sword|Two Hand Sword]",
+										0
+									]
+								],
+								"displayMode": 0,
+								"type": 96
+							}
+						],
+						"secDescrText": "Swing your [Sword] once to each side, creating two walls of fang-like [IceCrystals|Ice Crystals] before you. Then coat your blade in ice before [Slam|Slamming] it down, dealing damage and destroying [IceCrystals|Crystals] in the area.",
+						"gemTabs": [
+							{
+								"name": "Slam",
+								"pages": [
+									{
+										"stats": [
+											"[Conversion|Converts] 50% of [Physical|Physical] damage to [Cold|Cold] damage",
+											"Radius is 2.5 metres"
+										],
+										"skillName": "Swing"
+									},
+									{
+										"properties": [
+											{
+												"name": "Attack Damage",
+												"values": [
+													[
+														"88%",
+														0
+													]
+												],
+												"displayMode": 0
+											}
+										],
+										"stats": [
+											"[Conversion|Converts] 100% of [Physical|Physical] damage to [Cold|Cold] damage",
+											"Explosion radius is 5 metres",
+											"[IceCrystals|Ice Crystal] duration is 5 seconds",
+											"[IceCrystals|Ice Crystals] have 8032 maximum Life",
+											"Wall is 8 metres long"
+										],
+										"skillName": "Crystal"
+									},
+									{
+										"properties": [
+											{
+												"name": "Cost",
+												"values": [
+													[
+														"0 Mana",
+														0
+													]
+												],
+												"displayMode": 0
+											},
+											{
+												"name": "Attack Damage",
+												"values": [
+													[
+														"528%",
+														0
+													]
+												],
+												"displayMode": 0
+											}
+										],
+										"stats": [
+											"[Conversion|Converts] 70% of [Physical|Physical] damage to [Cold|Cold] damage",
+											"Impact radius is 5 metres",
+											"[Hit|Hits] destroy [IceCrystals|Ice Crystals]"
+										],
+										"skillName": "Slam"
+									}
+								]
+							}
+						],
+						"gemSkill": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvQWduYXJTa2lsbCIsInJlYWxtIjoicG9lMiJ9XQ/2983e04944/AgnarSkill.png",
+						"descrText": "Skills can be managed in the Skills Panel.",
+						"frameType": 4,
+						"frameTypeId": "Gem",
+						"socketedItems": []
+					}
+				],
+				"extended": {
+					"dps": 30,
+					"pdps": 30,
+					"edps": 0,
+					"dps_aug": true,
+					"pdps_aug": true,
+					"hashes": {
+						"explicit": [
+							[
+								"explicit.stat_1893592604",
+								[
+									1
+								]
+							],
+							[
+								"explicit.stat_518292764",
+								[
+									2
+								]
+							],
+							[
+								"explicit.stat_2694482655",
+								[
+									3
+								]
+							],
+							[
+								"explicit.stat_4154621190",
+								[
+									4
+								]
+							],
+							[
+								"explicit.stat_330530785",
+								[
+									5
+								]
+							],
+							[
+								"explicit.stat_2578739902",
+								[
+									6
+								]
+							]
+						],
+						"implicit": [
+							[
+								"implicit.stat_55876295",
+								[
+									0
+								]
+							]
+						],
+						"skill": [
+							[
+								"skill.fangs_of_agnar",
+								null
+							]
+						]
+					}
+				}
+			}
+		},
+		"9fe3971ac6b01ab69964066b2494e21af113145ae4c749fc06b5889ce48c3106": {
+			"id": "9fe3971ac6b01ab69964066b2494e21af113145ae4c749fc06b5889ce48c3106",
+			"listing": {
+				"method": "psapi",
+				"indexed": "2026-12-15T17:20:53Z",
+				"stash": {
+					"name": "Stash",
+					"x": 0,
+					"y": 2
+				},
+				"price": {
+					"type": "~b/o",
+					"amount": 3,
+					"currency": "divine"
+				},
+				"fee": 21837,
+				"account": {
+					"name": "Seller2",
+					"online": null,
+					"lastCharacterName": "Character2",
+					"language": "en_US",
+					"realm": "poe2"
+				},
+				"whisper": "@Character2 Hi, I would like to buy your Agnar Vampiric Longsword listed for 3 divine in Conquerors of Wraeclast (stash tab \"Stash\"; position: left 1, top 3)"
+			},
+			"item": {
+				"realm": "poe2",
+				"verified": true,
+				"w": 2,
+				"h": 4,
+				"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kU3dvcmRzL1VuaXF1ZS9BZ25hciIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3fc3ec385a/Agnar.png",
+				"league": "Conquerors of Wraeclast",
+				"id": "9fe3971ac6b01ab69964066b2494e21af113145ae4c749fc06b5889ce48c3106",
+				"sockets": [],
+				"name": "Agnar",
+				"typeLine": "Vampiric Longsword",
+				"baseType": "Vampiric Longsword",
+				"rarity": "Unique",
+				"ilvl": 81,
+				"identified": true,
+				"note": "~b/o 3 divine",
+				"properties": [
+					{
+						"name": "[Sword|Two Hand Sword]",
+						"values": [],
+						"displayMode": 0,
+						"type": 109
+					},
+					{
+						"name": "[Physical] Damage",
+						"values": [
+							[
+								"15-25",
+								0
+							]
+						],
+						"displayMode": 0,
+						"type": 9
+					},
+					{
+						"name": "[Critical|Critical Hit] Chance",
+						"values": [
+							[
+								"12.02%",
+								1
+							]
+						],
+						"displayMode": 0,
+						"type": 12
+					},
+					{
+						"name": "Attacks per Second",
+						"values": [
+							[
+								"1.25",
+								0
+							]
+						],
+						"displayMode": 0,
+						"type": 13
+					}
+				],
+				"requirements": [
+					{
+						"name": "Level",
+						"values": [
+							[
+								"9",
+								0
+							]
+						],
+						"displayMode": 0,
+						"type": 62
+					},
+					{
+						"name": "[Strength|Str]",
+						"values": [
+							[
+								"14",
+								0
+							]
+						],
+						"displayMode": 1,
+						"type": 63
+					},
+					{
+						"name": "[Dexterity|Dex]",
+						"values": [
+							[
+								"11",
+								0
+							]
+						],
+						"displayMode": 1,
+						"type": 64
+					}
+				],
+				"grantedSkills": [
+					{
+						"name": "Grants Skill",
+						"values": [
+							[
+								"Level 18 Fangs of Agnar",
+								25
+							]
+						],
+						"displayMode": 0,
+						"icon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvQWduYXJTa2lsbCIsInJlYWxtIjoicG9lMiJ9XQ/2983e04944/AgnarSkill.png",
+						"domain": "skill",
+						"hash": "stat.skill.fangs_of_agnar"
+					}
+				],
+				"implicitMods": [
+					{
+						"description": "[LifeLeech|Leeches] 9.02% of [Physical|Physical] Damage as Life",
+						"domain": "implicit",
+						"hash": "stat.implicit.stat_55876295",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "8",
+										"max": "12"
+									}
+								]
+							}
+						]
+					}
+				],
+				"explicitMods": [
+					{
+						"description": "[Hit|Hits] with this [MartialWeapon|Weapon] have 2 to 5 Added [Cold] Damage per Player Level",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_1893592604",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "2",
+										"max": "4"
+									},
+									{
+										"min": "5",
+										"max": "7"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "+7.02% to [Critical|Critical Hit] Chance",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_518292764",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "5",
+										"max": "8"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "+10% to [CriticalDamageBonus|Critical Damage Bonus]",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_2694482655",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "10",
+										"max": "20"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "[Hit|Hits] with this Weapon Penetrate 50% Cold Resistance against Frozen Enemies",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_4154621190",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "50",
+										"max": "50"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "70% increased [Immobilised|Immobilisation] Buildup",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_330530785",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "50",
+										"max": "100"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "[LifeLeech|Life Leech] recovers based on your [Cold] damage as well as [Physical] damage",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_2578739902",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "1",
+										"max": "1"
+									}
+								]
+							}
+						]
+					}
+				],
+				"flavourText": [
+					"\"We unite under magicks older than man! Those of the First Ones,\r",
+					"and those of the Stars. With the Greatwolf's strength, blessed by \r",
+					"Agnar's runes, we will rend man's Corruption from the very earth!\"\r",
+					"- Varric, the First Thane"
+				],
+				"frameType": 3,
+				"frameTypeId": "Unique",
+				"socketedItems": [
+					{
+						"realm": "poe2",
+						"verified": true,
+						"w": 1,
+						"h": 1,
+						"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvQmxhbmtHZW0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/250ec3ed08/BlankGem.png",
+						"support": false,
+						"league": "Conquerors of Wraeclast",
+						"gemSockets": [
+							"W",
+							"W",
+							"W",
+							"W"
+						],
+						"sockets": [
+							{
+								"group": 0,
+								"type": "gem"
+							},
+							{
+								"group": 1,
+								"type": "gem"
+							},
+							{
+								"group": 2,
+								"type": "gem"
+							},
+							{
+								"group": 3,
+								"type": "gem"
+							}
+						],
+						"name": "",
+						"typeLine": "Fangs of Agnar",
+						"baseType": "Fangs of Agnar",
+						"ilvl": 0,
+						"identified": true,
+						"properties": [
+							{
+								"name": "[Attack], [Sword], [Melee], [Slam], [AoESkill|AoE], [Cold], [DurationSkill|Duration]",
+								"values": [],
+								"displayMode": 0
+							},
+							{
+								"name": "Level",
+								"values": [
+									[
+										"18",
+										0
+									]
+								],
+								"displayMode": 0,
+								"type": 5
+							},
+							{
+								"name": "Attack Damage",
+								"values": [
+									[
+										"212%",
+										0
+									]
+								],
+								"displayMode": 0
+							}
+						],
+						"requirements": [
+							{
+								"name": "Level",
+								"values": [
+									[
+										"78",
+										0
+									]
+								],
+								"displayMode": 0,
+								"type": 62
+							},
+							{
+								"name": "[Strength|Str]",
+								"values": [
+									[
+										"75",
+										0
+									]
+								],
+								"displayMode": 1,
+								"type": 63
+							},
+							{
+								"name": "[Dexterity|Dex]",
+								"values": [
+									[
+										"75",
+										0
+									]
+								],
+								"displayMode": 1,
+								"type": 64
+							}
+						],
+						"weaponRequirements": [
+							{
+								"name": "",
+								"values": [
+									[
+										"[Sword|Two Hand Sword]",
+										0
+									]
+								],
+								"displayMode": 0,
+								"type": 96
+							}
+						],
+						"secDescrText": "Swing your [Sword] once to each side, creating two walls of fang-like [IceCrystals|Ice Crystals] before you. Then coat your blade in ice before [Slam|Slamming] it down, dealing damage and destroying [IceCrystals|Crystals] in the area.",
+						"gemTabs": [
+							{
+								"name": "Slam",
+								"pages": [
+									{
+										"stats": [
+											"[Conversion|Converts] 50% of [Physical|Physical] damage to [Cold|Cold] damage",
+											"Radius is 2.5 metres"
+										],
+										"skillName": "Swing"
+									},
+									{
+										"properties": [
+											{
+												"name": "Attack Damage",
+												"values": [
+													[
+														"88%",
+														0
+													]
+												],
+												"displayMode": 0
+											}
+										],
+										"stats": [
+											"[Conversion|Converts] 100% of [Physical|Physical] damage to [Cold|Cold] damage",
+											"Explosion radius is 5 metres",
+											"[IceCrystals|Ice Crystal] duration is 5 seconds",
+											"[IceCrystals|Ice Crystals] have 8032 maximum Life",
+											"Wall is 8 metres long"
+										],
+										"skillName": "Crystal"
+									},
+									{
+										"properties": [
+											{
+												"name": "Cost",
+												"values": [
+													[
+														"0 Mana",
+														0
+													]
+												],
+												"displayMode": 0
+											},
+											{
+												"name": "Attack Damage",
+												"values": [
+													[
+														"528%",
+														0
+													]
+												],
+												"displayMode": 0
+											}
+										],
+										"stats": [
+											"[Conversion|Converts] 70% of [Physical|Physical] damage to [Cold|Cold] damage",
+											"Impact radius is 5 metres",
+											"[Hit|Hits] destroy [IceCrystals|Ice Crystals]"
+										],
+										"skillName": "Slam"
+									}
+								]
+							}
+						],
+						"gemSkill": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvQWduYXJTa2lsbCIsInJlYWxtIjoicG9lMiJ9XQ/2983e04944/AgnarSkill.png",
+						"descrText": "Skills can be managed in the Skills Panel.",
+						"frameType": 4,
+						"frameTypeId": "Gem",
+						"socketedItems": []
+					}
+				],
+				"extended": {
+					"dps": 30,
+					"pdps": 30,
+					"edps": 0,
+					"dps_aug": true,
+					"pdps_aug": true,
+					"hashes": {
+						"explicit": [
+							[
+								"explicit.stat_1893592604",
+								[
+									1
+								]
+							],
+							[
+								"explicit.stat_518292764",
+								[
+									2
+								]
+							],
+							[
+								"explicit.stat_2694482655",
+								[
+									3
+								]
+							],
+							[
+								"explicit.stat_4154621190",
+								[
+									4
+								]
+							],
+							[
+								"explicit.stat_330530785",
+								[
+									5
+								]
+							],
+							[
+								"explicit.stat_2578739902",
+								[
+									6
+								]
+							]
+						],
+						"implicit": [
+							[
+								"implicit.stat_55876295",
+								[
+									0
+								]
+							]
+						],
+						"skill": [
+							[
+								"skill.fangs_of_agnar",
+								null
+							]
+						]
+					}
+				}
+			}
+		},
+		"f957c0b3168060bbf854680469ce4e3bc237b8c29e0ddd2911e01d1318a253d8": {
+			"id": "f957c0b3168060bbf854680469ce4e3bc237b8c29e0ddd2911e01d1318a253d8",
+			"listing": {
+				"method": "psapi",
+				"indexed": "2026-12-15T16:37:44Z",
+				"stash": {
+					"name": "Stash",
+					"x": 2,
+					"y": 0
+				},
+				"price": {
+					"type": "~b/o",
+					"amount": 3,
+					"currency": "divine"
+				},
+				"fee": 21837,
+				"account": {
+					"name": "Seller3",
+					"online": null,
+					"lastCharacterName": "Character3"
+				}
+			},
+			"item": {
+				"realm": "poe2",
+				"verified": true,
+				"w": 2,
+				"h": 4,
+				"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kU3dvcmRzL1VuaXF1ZS9BZ25hciIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3fc3ec385a/Agnar.png",
+				"league": "Conquerors of Wraeclast",
+				"id": "f957c0b3168060bbf854680469ce4e3bc237b8c29e0ddd2911e01d1318a253d8",
+				"sockets": [],
+				"name": "Agnar",
+				"typeLine": "Vampiric Longsword",
+				"baseType": "Vampiric Longsword",
+				"rarity": "Unique",
+				"ilvl": 79,
+				"identified": true,
+				"note": "~b/o 3 divine",
+				"properties": [
+					{
+						"name": "[Sword|Two Hand Sword]",
+						"values": [],
+						"displayMode": 0,
+						"type": 109
+					},
+					{
+						"name": "[Physical] Damage",
+						"values": [
+							[
+								"15-25",
+								0
+							]
+						],
+						"displayMode": 0,
+						"type": 9
+					},
+					{
+						"name": "[Critical|Critical Hit] Chance",
+						"values": [
+							[
+								"10.50%",
+								1
+							]
+						],
+						"displayMode": 0,
+						"type": 12
+					},
+					{
+						"name": "Attacks per Second",
+						"values": [
+							[
+								"1.25",
+								0
+							]
+						],
+						"displayMode": 0,
+						"type": 13
+					}
+				],
+				"requirements": [
+					{
+						"name": "Level",
+						"values": [
+							[
+								"9",
+								0
+							]
+						],
+						"displayMode": 0,
+						"type": 62
+					},
+					{
+						"name": "[Strength|Str]",
+						"values": [
+							[
+								"14",
+								0
+							]
+						],
+						"displayMode": 1,
+						"type": 63
+					},
+					{
+						"name": "[Dexterity|Dex]",
+						"values": [
+							[
+								"11",
+								0
+							]
+						],
+						"displayMode": 1,
+						"type": 64
+					}
+				],
+				"grantedSkills": [
+					{
+						"name": "Grants Skill",
+						"values": [
+							[
+								"Level 18 Fangs of Agnar",
+								25
+							]
+						],
+						"displayMode": 0,
+						"icon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvQWduYXJTa2lsbCIsInJlYWxtIjoicG9lMiJ9XQ/2983e04944/AgnarSkill.png",
+						"domain": "skill",
+						"hash": "stat.skill.fangs_of_agnar"
+					}
+				],
+				"implicitMods": [
+					{
+						"description": "[LifeLeech|Leeches] 9.72% of [Physical|Physical] Damage as Life",
+						"domain": "implicit",
+						"hash": "stat.implicit.stat_55876295",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "8",
+										"max": "12"
+									}
+								]
+							}
+						]
+					}
+				],
+				"explicitMods": [
+					{
+						"description": "[Hit|Hits] with this [MartialWeapon|Weapon] have 2 to 6 Added [Cold] Damage per Player Level",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_1893592604",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "2",
+										"max": "4"
+									},
+									{
+										"min": "5",
+										"max": "7"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "+5.5% to [Critical|Critical Hit] Chance",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_518292764",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "5",
+										"max": "8"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "+18% to [CriticalDamageBonus|Critical Damage Bonus]",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_2694482655",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "10",
+										"max": "20"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "[Hit|Hits] with this Weapon Penetrate 50% Cold Resistance against Frozen Enemies",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_4154621190",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "50",
+										"max": "50"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "79% increased [Immobilised|Immobilisation] Buildup",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_330530785",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "50",
+										"max": "100"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "[LifeLeech|Life Leech] recovers based on your [Cold] damage as well as [Physical] damage",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_2578739902",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "1",
+										"max": "1"
+									}
+								]
+							}
+						]
+					}
+				],
+				"flavourText": [
+					"\"We unite under magicks older than man! Those of the First Ones,\r",
+					"and those of the Stars. With the Greatwolf's strength, blessed by \r",
+					"Agnar's runes, we will rend man's Corruption from the very earth!\"\r",
+					"- Varric, the First Thane"
+				],
+				"frameType": 3,
+				"frameTypeId": "Unique",
+				"socketedItems": [
+					{
+						"realm": "poe2",
+						"verified": true,
+						"w": 1,
+						"h": 1,
+						"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvQmxhbmtHZW0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/250ec3ed08/BlankGem.png",
+						"support": false,
+						"league": "Conquerors of Wraeclast",
+						"gemSockets": [
+							"W",
+							"W",
+							"W",
+							"W"
+						],
+						"sockets": [
+							{
+								"group": 0,
+								"type": "gem"
+							},
+							{
+								"group": 1,
+								"type": "gem"
+							},
+							{
+								"group": 2,
+								"type": "gem"
+							},
+							{
+								"group": 3,
+								"type": "gem"
+							}
+						],
+						"name": "",
+						"typeLine": "Fangs of Agnar",
+						"baseType": "Fangs of Agnar",
+						"ilvl": 0,
+						"identified": true,
+						"properties": [
+							{
+								"name": "[Attack], [Sword], [Melee], [Slam], [AoESkill|AoE], [Cold], [DurationSkill|Duration]",
+								"values": [],
+								"displayMode": 0
+							},
+							{
+								"name": "Level",
+								"values": [
+									[
+										"18",
+										0
+									]
+								],
+								"displayMode": 0,
+								"type": 5
+							},
+							{
+								"name": "Attack Damage",
+								"values": [
+									[
+										"212%",
+										0
+									]
+								],
+								"displayMode": 0
+							}
+						],
+						"requirements": [
+							{
+								"name": "Level",
+								"values": [
+									[
+										"78",
+										0
+									]
+								],
+								"displayMode": 0,
+								"type": 62
+							},
+							{
+								"name": "[Strength|Str]",
+								"values": [
+									[
+										"75",
+										0
+									]
+								],
+								"displayMode": 1,
+								"type": 63
+							},
+							{
+								"name": "[Dexterity|Dex]",
+								"values": [
+									[
+										"75",
+										0
+									]
+								],
+								"displayMode": 1,
+								"type": 64
+							}
+						],
+						"weaponRequirements": [
+							{
+								"name": "",
+								"values": [
+									[
+										"[Sword|Two Hand Sword]",
+										0
+									]
+								],
+								"displayMode": 0,
+								"type": 96
+							}
+						],
+						"secDescrText": "Swing your [Sword] once to each side, creating two walls of fang-like [IceCrystals|Ice Crystals] before you. Then coat your blade in ice before [Slam|Slamming] it down, dealing damage and destroying [IceCrystals|Crystals] in the area.",
+						"gemTabs": [
+							{
+								"name": "Slam",
+								"pages": [
+									{
+										"stats": [
+											"[Conversion|Converts] 50% of [Physical|Physical] damage to [Cold|Cold] damage",
+											"Radius is 2.5 metres"
+										],
+										"skillName": "Swing"
+									},
+									{
+										"properties": [
+											{
+												"name": "Attack Damage",
+												"values": [
+													[
+														"88%",
+														0
+													]
+												],
+												"displayMode": 0
+											}
+										],
+										"stats": [
+											"[Conversion|Converts] 100% of [Physical|Physical] damage to [Cold|Cold] damage",
+											"Explosion radius is 5 metres",
+											"[IceCrystals|Ice Crystal] duration is 5 seconds",
+											"[IceCrystals|Ice Crystals] have 8032 maximum Life",
+											"Wall is 8 metres long"
+										],
+										"skillName": "Crystal"
+									},
+									{
+										"properties": [
+											{
+												"name": "Cost",
+												"values": [
+													[
+														"0 Mana",
+														0
+													]
+												],
+												"displayMode": 0
+											},
+											{
+												"name": "Attack Damage",
+												"values": [
+													[
+														"528%",
+														0
+													]
+												],
+												"displayMode": 0
+											}
+										],
+										"stats": [
+											"[Conversion|Converts] 70% of [Physical|Physical] damage to [Cold|Cold] damage",
+											"Impact radius is 5 metres",
+											"[Hit|Hits] destroy [IceCrystals|Ice Crystals]"
+										],
+										"skillName": "Slam"
+									}
+								]
+							}
+						],
+						"gemSkill": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvQWduYXJTa2lsbCIsInJlYWxtIjoicG9lMiJ9XQ/2983e04944/AgnarSkill.png",
+						"descrText": "Skills can be managed in the Skills Panel.",
+						"frameType": 4,
+						"frameTypeId": "Gem",
+						"socketedItems": []
+					}
+				],
+				"extended": {
+					"dps": 30,
+					"pdps": 30,
+					"edps": 0,
+					"dps_aug": true,
+					"pdps_aug": true,
+					"hashes": {
+						"explicit": [
+							[
+								"explicit.stat_1893592604",
+								[
+									1
+								]
+							],
+							[
+								"explicit.stat_518292764",
+								[
+									2
+								]
+							],
+							[
+								"explicit.stat_2694482655",
+								[
+									3
+								]
+							],
+							[
+								"explicit.stat_4154621190",
+								[
+									4
+								]
+							],
+							[
+								"explicit.stat_330530785",
+								[
+									5
+								]
+							],
+							[
+								"explicit.stat_2578739902",
+								[
+									6
+								]
+							]
+						],
+						"implicit": [
+							[
+								"implicit.stat_55876295",
+								[
+									0
+								]
+							]
+						],
+						"skill": [
+							[
+								"skill.fangs_of_agnar",
+								null
+							]
+						]
+					}
+				}
+			}
+		},
+		"3e5d35da7106255b874f53c7be53f166b8aa42d51ca22f1f393a3638d6a5ea2c": {
+			"id": "3e5d35da7106255b874f53c7be53f166b8aa42d51ca22f1f393a3638d6a5ea2c",
+			"listing": {
+				"method": "psapi",
+				"indexed": "2026-12-15T16:35:46Z",
+				"stash": {
+					"name": "Stash",
+					"x": 7,
+					"y": 2
+				},
+				"price": {
+					"type": "~b/o",
+					"amount": 3,
+					"currency": "divine"
+				},
+				"fee": 21837,
+				"account": {
+					"name": "Seller4",
+					"online": null,
+					"lastCharacterName": "Character4",
+					"language": "zh_TW",
+					"realm": "poe2"
+				},
+				"whisper": "@Character4 你好，我想購買 艾格納 吸血長劍 標價 3 divine 在 Conquerors of Wraeclast (倉庫頁 \"3\"; 位置: 左 8, 上 3)"
+			},
+			"item": {
+				"realm": "poe2",
+				"verified": true,
+				"w": 2,
+				"h": 4,
+				"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kU3dvcmRzL1VuaXF1ZS9BZ25hciIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3fc3ec385a/Agnar.png",
+				"league": "Conquerors of Wraeclast",
+				"id": "3e5d35da7106255b874f53c7be53f166b8aa42d51ca22f1f393a3638d6a5ea2c",
+				"sockets": [],
+				"name": "Agnar",
+				"typeLine": "Vampiric Longsword",
+				"baseType": "Vampiric Longsword",
+				"rarity": "Unique",
+				"ilvl": 80,
+				"identified": true,
+				"note": "~b/o 3 divine",
+				"properties": [
+					{
+						"name": "[Sword|Two Hand Sword]",
+						"values": [],
+						"displayMode": 0,
+						"type": 109
+					},
+					{
+						"name": "[Physical] Damage",
+						"values": [
+							[
+								"15-25",
+								0
+							]
+						],
+						"displayMode": 0,
+						"type": 9
+					},
+					{
+						"name": "[Critical|Critical Hit] Chance",
+						"values": [
+							[
+								"11.09%",
+								1
+							]
+						],
+						"displayMode": 0,
+						"type": 12
+					},
+					{
+						"name": "Attacks per Second",
+						"values": [
+							[
+								"1.25",
+								0
+							]
+						],
+						"displayMode": 0,
+						"type": 13
+					}
+				],
+				"requirements": [
+					{
+						"name": "Level",
+						"values": [
+							[
+								"9",
+								0
+							]
+						],
+						"displayMode": 0,
+						"type": 62
+					},
+					{
+						"name": "[Strength|Str]",
+						"values": [
+							[
+								"14",
+								0
+							]
+						],
+						"displayMode": 1,
+						"type": 63
+					},
+					{
+						"name": "[Dexterity|Dex]",
+						"values": [
+							[
+								"11",
+								0
+							]
+						],
+						"displayMode": 1,
+						"type": 64
+					}
+				],
+				"grantedSkills": [
+					{
+						"name": "Grants Skill",
+						"values": [
+							[
+								"Level 18 Fangs of Agnar",
+								25
+							]
+						],
+						"displayMode": 0,
+						"icon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvQWduYXJTa2lsbCIsInJlYWxtIjoicG9lMiJ9XQ/2983e04944/AgnarSkill.png",
+						"domain": "skill",
+						"hash": "stat.skill.fangs_of_agnar"
+					}
+				],
+				"implicitMods": [
+					{
+						"description": "[LifeLeech|Leeches] 10.4% of [Physical|Physical] Damage as Life",
+						"domain": "implicit",
+						"hash": "stat.implicit.stat_55876295",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "8",
+										"max": "12"
+									}
+								]
+							}
+						]
+					}
+				],
+				"explicitMods": [
+					{
+						"description": "[Hit|Hits] with this [MartialWeapon|Weapon] have 3 to 5 Added [Cold] Damage per Player Level",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_1893592604",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "2",
+										"max": "4"
+									},
+									{
+										"min": "5",
+										"max": "7"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "+6.09% to [Critical|Critical Hit] Chance",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_518292764",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "5",
+										"max": "8"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "+10% to [CriticalDamageBonus|Critical Damage Bonus]",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_2694482655",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "10",
+										"max": "20"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "[Hit|Hits] with this Weapon Penetrate 50% Cold Resistance against Frozen Enemies",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_4154621190",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "50",
+										"max": "50"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "66% increased [Immobilised|Immobilisation] Buildup",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_330530785",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "50",
+										"max": "100"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "[LifeLeech|Life Leech] recovers based on your [Cold] damage as well as [Physical] damage",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_2578739902",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "1",
+										"max": "1"
+									}
+								]
+							}
+						]
+					}
+				],
+				"flavourText": [
+					"\"We unite under magicks older than man! Those of the First Ones,\r",
+					"and those of the Stars. With the Greatwolf's strength, blessed by \r",
+					"Agnar's runes, we will rend man's Corruption from the very earth!\"\r",
+					"- Varric, the First Thane"
+				],
+				"frameType": 3,
+				"frameTypeId": "Unique",
+				"socketedItems": [
+					{
+						"realm": "poe2",
+						"verified": true,
+						"w": 1,
+						"h": 1,
+						"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvQmxhbmtHZW0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/250ec3ed08/BlankGem.png",
+						"support": false,
+						"league": "Conquerors of Wraeclast",
+						"gemSockets": [
+							"W",
+							"W",
+							"W",
+							"W"
+						],
+						"sockets": [
+							{
+								"group": 0,
+								"type": "gem"
+							},
+							{
+								"group": 1,
+								"type": "gem"
+							},
+							{
+								"group": 2,
+								"type": "gem"
+							},
+							{
+								"group": 3,
+								"type": "gem"
+							}
+						],
+						"name": "",
+						"typeLine": "Fangs of Agnar",
+						"baseType": "Fangs of Agnar",
+						"ilvl": 0,
+						"identified": true,
+						"properties": [
+							{
+								"name": "[Attack], [Sword], [Melee], [Slam], [AoESkill|AoE], [Cold], [DurationSkill|Duration]",
+								"values": [],
+								"displayMode": 0
+							},
+							{
+								"name": "Level",
+								"values": [
+									[
+										"18",
+										0
+									]
+								],
+								"displayMode": 0,
+								"type": 5
+							},
+							{
+								"name": "Attack Damage",
+								"values": [
+									[
+										"212%",
+										0
+									]
+								],
+								"displayMode": 0
+							}
+						],
+						"requirements": [
+							{
+								"name": "Level",
+								"values": [
+									[
+										"78",
+										0
+									]
+								],
+								"displayMode": 0,
+								"type": 62
+							},
+							{
+								"name": "[Strength|Str]",
+								"values": [
+									[
+										"75",
+										0
+									]
+								],
+								"displayMode": 1,
+								"type": 63
+							},
+							{
+								"name": "[Dexterity|Dex]",
+								"values": [
+									[
+										"75",
+										0
+									]
+								],
+								"displayMode": 1,
+								"type": 64
+							}
+						],
+						"weaponRequirements": [
+							{
+								"name": "",
+								"values": [
+									[
+										"[Sword|Two Hand Sword]",
+										0
+									]
+								],
+								"displayMode": 0,
+								"type": 96
+							}
+						],
+						"secDescrText": "Swing your [Sword] once to each side, creating two walls of fang-like [IceCrystals|Ice Crystals] before you. Then coat your blade in ice before [Slam|Slamming] it down, dealing damage and destroying [IceCrystals|Crystals] in the area.",
+						"gemTabs": [
+							{
+								"name": "Slam",
+								"pages": [
+									{
+										"stats": [
+											"[Conversion|Converts] 50% of [Physical|Physical] damage to [Cold|Cold] damage",
+											"Radius is 2.5 metres"
+										],
+										"skillName": "Swing"
+									},
+									{
+										"properties": [
+											{
+												"name": "Attack Damage",
+												"values": [
+													[
+														"88%",
+														0
+													]
+												],
+												"displayMode": 0
+											}
+										],
+										"stats": [
+											"[Conversion|Converts] 100% of [Physical|Physical] damage to [Cold|Cold] damage",
+											"Explosion radius is 5 metres",
+											"[IceCrystals|Ice Crystal] duration is 5 seconds",
+											"[IceCrystals|Ice Crystals] have 8032 maximum Life",
+											"Wall is 8 metres long"
+										],
+										"skillName": "Crystal"
+									},
+									{
+										"properties": [
+											{
+												"name": "Cost",
+												"values": [
+													[
+														"0 Mana",
+														0
+													]
+												],
+												"displayMode": 0
+											},
+											{
+												"name": "Attack Damage",
+												"values": [
+													[
+														"528%",
+														0
+													]
+												],
+												"displayMode": 0
+											}
+										],
+										"stats": [
+											"[Conversion|Converts] 70% of [Physical|Physical] damage to [Cold|Cold] damage",
+											"Impact radius is 5 metres",
+											"[Hit|Hits] destroy [IceCrystals|Ice Crystals]"
+										],
+										"skillName": "Slam"
+									}
+								]
+							}
+						],
+						"gemSkill": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvQWduYXJTa2lsbCIsInJlYWxtIjoicG9lMiJ9XQ/2983e04944/AgnarSkill.png",
+						"descrText": "Skills can be managed in the Skills Panel.",
+						"frameType": 4,
+						"frameTypeId": "Gem",
+						"socketedItems": []
+					}
+				],
+				"extended": {
+					"dps": 30,
+					"pdps": 30,
+					"edps": 0,
+					"dps_aug": true,
+					"pdps_aug": true,
+					"hashes": {
+						"explicit": [
+							[
+								"explicit.stat_1893592604",
+								[
+									1
+								]
+							],
+							[
+								"explicit.stat_518292764",
+								[
+									2
+								]
+							],
+							[
+								"explicit.stat_2694482655",
+								[
+									3
+								]
+							],
+							[
+								"explicit.stat_4154621190",
+								[
+									4
+								]
+							],
+							[
+								"explicit.stat_330530785",
+								[
+									5
+								]
+							],
+							[
+								"explicit.stat_2578739902",
+								[
+									6
+								]
+							]
+						],
+						"implicit": [
+							[
+								"implicit.stat_55876295",
+								[
+									0
+								]
+							]
+						],
+						"skill": [
+							[
+								"skill.fangs_of_agnar",
+								null
+							]
+						]
+					}
+				}
+			}
+		},
+		"4d9f9798d346b5721076d697c9d5014d6620a5a8c66e8801a53198083bdc6ca6": {
+			"id": "4d9f9798d346b5721076d697c9d5014d6620a5a8c66e8801a53198083bdc6ca6",
+			"listing": {
+				"method": "psapi",
+				"indexed": "2026-12-15T17:29:15Z",
+				"stash": {
+					"name": "Stash",
+					"x": 10,
+					"y": 2
+				},
+				"price": {
+					"type": "~b/o",
+					"amount": 3,
+					"currency": "divine"
+				},
+				"fee": 21837,
+				"account": {
+					"name": "Seller5",
+					"online": null,
+					"lastCharacterName": "Character5",
+					"language": "zh_TW",
+					"realm": "poe2"
+				},
+				"whisper": "@Character5 你好，我想購買 艾格納 吸血長劍 標價 3 divine 在 Conquerors of Wraeclast (倉庫頁 \"7\"; 位置: 左 11, 上 3)"
+			},
+			"item": {
+				"realm": "poe2",
+				"verified": true,
+				"w": 2,
+				"h": 4,
+				"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kU3dvcmRzL1VuaXF1ZS9BZ25hciIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3fc3ec385a/Agnar.png",
+				"league": "Conquerors of Wraeclast",
+				"id": "4d9f9798d346b5721076d697c9d5014d6620a5a8c66e8801a53198083bdc6ca6",
+				"sockets": [],
+				"name": "Agnar",
+				"typeLine": "Vampiric Longsword",
+				"baseType": "Vampiric Longsword",
+				"rarity": "Unique",
+				"ilvl": 81,
+				"identified": true,
+				"note": "~b/o 3 divine",
+				"properties": [
+					{
+						"name": "[Sword|Two Hand Sword]",
+						"values": [],
+						"displayMode": 0,
+						"type": 109
+					},
+					{
+						"name": "[Physical] Damage",
+						"values": [
+							[
+								"15-25",
+								0
+							]
+						],
+						"displayMode": 0,
+						"type": 9
+					},
+					{
+						"name": "[Critical|Critical Hit] Chance",
+						"values": [
+							[
+								"10.60%",
+								1
+							]
+						],
+						"displayMode": 0,
+						"type": 12
+					},
+					{
+						"name": "Attacks per Second",
+						"values": [
+							[
+								"1.25",
+								0
+							]
+						],
+						"displayMode": 0,
+						"type": 13
+					}
+				],
+				"requirements": [
+					{
+						"name": "Level",
+						"values": [
+							[
+								"9",
+								0
+							]
+						],
+						"displayMode": 0,
+						"type": 62
+					},
+					{
+						"name": "[Strength|Str]",
+						"values": [
+							[
+								"14",
+								0
+							]
+						],
+						"displayMode": 1,
+						"type": 63
+					},
+					{
+						"name": "[Dexterity|Dex]",
+						"values": [
+							[
+								"11",
+								0
+							]
+						],
+						"displayMode": 1,
+						"type": 64
+					}
+				],
+				"grantedSkills": [
+					{
+						"name": "Grants Skill",
+						"values": [
+							[
+								"Level 18 Fangs of Agnar",
+								25
+							]
+						],
+						"displayMode": 0,
+						"icon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvQWduYXJTa2lsbCIsInJlYWxtIjoicG9lMiJ9XQ/2983e04944/AgnarSkill.png",
+						"domain": "skill",
+						"hash": "stat.skill.fangs_of_agnar"
+					}
+				],
+				"implicitMods": [
+					{
+						"description": "[LifeLeech|Leeches] 9.54% of [Physical|Physical] Damage as Life",
+						"domain": "implicit",
+						"hash": "stat.implicit.stat_55876295",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "8",
+										"max": "12"
+									}
+								]
+							}
+						]
+					}
+				],
+				"explicitMods": [
+					{
+						"description": "[Hit|Hits] with this [MartialWeapon|Weapon] have 3 to 6 Added [Cold] Damage per Player Level",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_1893592604",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "2",
+										"max": "4"
+									},
+									{
+										"min": "5",
+										"max": "7"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "+5.6% to [Critical|Critical Hit] Chance",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_518292764",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "5",
+										"max": "8"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "+12% to [CriticalDamageBonus|Critical Damage Bonus]",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_2694482655",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "10",
+										"max": "20"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "[Hit|Hits] with this Weapon Penetrate 50% Cold Resistance against Frozen Enemies",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_4154621190",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "50",
+										"max": "50"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "63% increased [Immobilised|Immobilisation] Buildup",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_330530785",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "50",
+										"max": "100"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "[LifeLeech|Life Leech] recovers based on your [Cold] damage as well as [Physical] damage",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_2578739902",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "1",
+										"max": "1"
+									}
+								]
+							}
+						]
+					}
+				],
+				"flavourText": [
+					"\"We unite under magicks older than man! Those of the First Ones,\r",
+					"and those of the Stars. With the Greatwolf's strength, blessed by \r",
+					"Agnar's runes, we will rend man's Corruption from the very earth!\"\r",
+					"- Varric, the First Thane"
+				],
+				"frameType": 3,
+				"frameTypeId": "Unique",
+				"socketedItems": [
+					{
+						"realm": "poe2",
+						"verified": true,
+						"w": 1,
+						"h": 1,
+						"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvQmxhbmtHZW0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/250ec3ed08/BlankGem.png",
+						"support": false,
+						"league": "Conquerors of Wraeclast",
+						"gemSockets": [
+							"W",
+							"W",
+							"W",
+							"W"
+						],
+						"sockets": [
+							{
+								"group": 0,
+								"type": "gem"
+							},
+							{
+								"group": 1,
+								"type": "gem"
+							},
+							{
+								"group": 2,
+								"type": "gem"
+							},
+							{
+								"group": 3,
+								"type": "gem"
+							}
+						],
+						"name": "",
+						"typeLine": "Fangs of Agnar",
+						"baseType": "Fangs of Agnar",
+						"ilvl": 0,
+						"identified": true,
+						"properties": [
+							{
+								"name": "[Attack], [Sword], [Melee], [Slam], [AoESkill|AoE], [Cold], [DurationSkill|Duration]",
+								"values": [],
+								"displayMode": 0
+							},
+							{
+								"name": "Level",
+								"values": [
+									[
+										"18",
+										0
+									]
+								],
+								"displayMode": 0,
+								"type": 5
+							},
+							{
+								"name": "Attack Damage",
+								"values": [
+									[
+										"212%",
+										0
+									]
+								],
+								"displayMode": 0
+							}
+						],
+						"requirements": [
+							{
+								"name": "Level",
+								"values": [
+									[
+										"78",
+										0
+									]
+								],
+								"displayMode": 0,
+								"type": 62
+							},
+							{
+								"name": "[Strength|Str]",
+								"values": [
+									[
+										"75",
+										0
+									]
+								],
+								"displayMode": 1,
+								"type": 63
+							},
+							{
+								"name": "[Dexterity|Dex]",
+								"values": [
+									[
+										"75",
+										0
+									]
+								],
+								"displayMode": 1,
+								"type": 64
+							}
+						],
+						"weaponRequirements": [
+							{
+								"name": "",
+								"values": [
+									[
+										"[Sword|Two Hand Sword]",
+										0
+									]
+								],
+								"displayMode": 0,
+								"type": 96
+							}
+						],
+						"secDescrText": "Swing your [Sword] once to each side, creating two walls of fang-like [IceCrystals|Ice Crystals] before you. Then coat your blade in ice before [Slam|Slamming] it down, dealing damage and destroying [IceCrystals|Crystals] in the area.",
+						"gemTabs": [
+							{
+								"name": "Slam",
+								"pages": [
+									{
+										"stats": [
+											"[Conversion|Converts] 50% of [Physical|Physical] damage to [Cold|Cold] damage",
+											"Radius is 2.5 metres"
+										],
+										"skillName": "Swing"
+									},
+									{
+										"properties": [
+											{
+												"name": "Attack Damage",
+												"values": [
+													[
+														"88%",
+														0
+													]
+												],
+												"displayMode": 0
+											}
+										],
+										"stats": [
+											"[Conversion|Converts] 100% of [Physical|Physical] damage to [Cold|Cold] damage",
+											"Explosion radius is 5 metres",
+											"[IceCrystals|Ice Crystal] duration is 5 seconds",
+											"[IceCrystals|Ice Crystals] have 8032 maximum Life",
+											"Wall is 8 metres long"
+										],
+										"skillName": "Crystal"
+									},
+									{
+										"properties": [
+											{
+												"name": "Cost",
+												"values": [
+													[
+														"0 Mana",
+														0
+													]
+												],
+												"displayMode": 0
+											},
+											{
+												"name": "Attack Damage",
+												"values": [
+													[
+														"528%",
+														0
+													]
+												],
+												"displayMode": 0
+											}
+										],
+										"stats": [
+											"[Conversion|Converts] 70% of [Physical|Physical] damage to [Cold|Cold] damage",
+											"Impact radius is 5 metres",
+											"[Hit|Hits] destroy [IceCrystals|Ice Crystals]"
+										],
+										"skillName": "Slam"
+									}
+								]
+							}
+						],
+						"gemSkill": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvQWduYXJTa2lsbCIsInJlYWxtIjoicG9lMiJ9XQ/2983e04944/AgnarSkill.png",
+						"descrText": "Skills can be managed in the Skills Panel.",
+						"frameType": 4,
+						"frameTypeId": "Gem",
+						"socketedItems": []
+					}
+				],
+				"extended": {
+					"dps": 30,
+					"pdps": 30,
+					"edps": 0,
+					"dps_aug": true,
+					"pdps_aug": true,
+					"hashes": {
+						"explicit": [
+							[
+								"explicit.stat_1893592604",
+								[
+									1
+								]
+							],
+							[
+								"explicit.stat_518292764",
+								[
+									2
+								]
+							],
+							[
+								"explicit.stat_2694482655",
+								[
+									3
+								]
+							],
+							[
+								"explicit.stat_4154621190",
+								[
+									4
+								]
+							],
+							[
+								"explicit.stat_330530785",
+								[
+									5
+								]
+							],
+							[
+								"explicit.stat_2578739902",
+								[
+									6
+								]
+							]
+						],
+						"implicit": [
+							[
+								"implicit.stat_55876295",
+								[
+									0
+								]
+							]
+						],
+						"skill": [
+							[
+								"skill.fangs_of_agnar",
+								null
+							]
+						]
+					}
+				}
+			}
+		},
+		"8db844c309fbf62b02e6bb0104f8765cab38b3e391c236edc26ef0d635624efe": {
+			"id": "8db844c309fbf62b02e6bb0104f8765cab38b3e391c236edc26ef0d635624efe",
+			"listing": {
+				"method": "psapi",
+				"indexed": "2026-12-15T17:01:37Z",
+				"stash": {
+					"name": "Stash",
+					"x": 1,
+					"y": 0
+				},
+				"price": {
+					"type": "~b/o",
+					"amount": 3,
+					"currency": "divine"
+				},
+				"fee": 21837,
+				"account": {
+					"name": "Seller6",
+					"online": null,
+					"lastCharacterName": "Character6"
+				}
+			},
+			"item": {
+				"realm": "poe2",
+				"verified": true,
+				"w": 2,
+				"h": 4,
+				"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kU3dvcmRzL1VuaXF1ZS9BZ25hciIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3fc3ec385a/Agnar.png",
+				"league": "Conquerors of Wraeclast",
+				"id": "8db844c309fbf62b02e6bb0104f8765cab38b3e391c236edc26ef0d635624efe",
+				"sockets": [],
+				"name": "Agnar",
+				"typeLine": "Vampiric Longsword",
+				"baseType": "Vampiric Longsword",
+				"rarity": "Unique",
+				"ilvl": 80,
+				"identified": true,
+				"note": "~b/o 3 divine",
+				"properties": [
+					{
+						"name": "[Sword|Two Hand Sword]",
+						"values": [],
+						"displayMode": 0,
+						"type": 109
+					},
+					{
+						"name": "[Physical] Damage",
+						"values": [
+							[
+								"15-25",
+								0
+							]
+						],
+						"displayMode": 0,
+						"type": 9
+					},
+					{
+						"name": "[Critical|Critical Hit] Chance",
+						"values": [
+							[
+								"11.09%",
+								1
+							]
+						],
+						"displayMode": 0,
+						"type": 12
+					},
+					{
+						"name": "Attacks per Second",
+						"values": [
+							[
+								"1.25",
+								0
+							]
+						],
+						"displayMode": 0,
+						"type": 13
+					}
+				],
+				"requirements": [
+					{
+						"name": "Level",
+						"values": [
+							[
+								"9",
+								0
+							]
+						],
+						"displayMode": 0,
+						"type": 62
+					},
+					{
+						"name": "[Strength|Str]",
+						"values": [
+							[
+								"14",
+								0
+							]
+						],
+						"displayMode": 1,
+						"type": 63
+					},
+					{
+						"name": "[Dexterity|Dex]",
+						"values": [
+							[
+								"11",
+								0
+							]
+						],
+						"displayMode": 1,
+						"type": 64
+					}
+				],
+				"grantedSkills": [
+					{
+						"name": "Grants Skill",
+						"values": [
+							[
+								"Level 18 Fangs of Agnar",
+								25
+							]
+						],
+						"displayMode": 0,
+						"icon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvQWduYXJTa2lsbCIsInJlYWxtIjoicG9lMiJ9XQ/2983e04944/AgnarSkill.png",
+						"domain": "skill",
+						"hash": "stat.skill.fangs_of_agnar"
+					}
+				],
+				"implicitMods": [
+					{
+						"description": "[LifeLeech|Leeches] 9.94% of [Physical|Physical] Damage as Life",
+						"domain": "implicit",
+						"hash": "stat.implicit.stat_55876295",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "8",
+										"max": "12"
+									}
+								]
+							}
+						]
+					}
+				],
+				"explicitMods": [
+					{
+						"description": "[Hit|Hits] with this [MartialWeapon|Weapon] have 4 to 5 Added [Cold] Damage per Player Level",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_1893592604",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "2",
+										"max": "4"
+									},
+									{
+										"min": "5",
+										"max": "7"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "+6.09% to [Critical|Critical Hit] Chance",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_518292764",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "5",
+										"max": "8"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "+18% to [CriticalDamageBonus|Critical Damage Bonus]",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_2694482655",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "10",
+										"max": "20"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "[Hit|Hits] with this Weapon Penetrate 50% Cold Resistance against Frozen Enemies",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_4154621190",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "50",
+										"max": "50"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "53% increased [Immobilised|Immobilisation] Buildup",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_330530785",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "50",
+										"max": "100"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "[LifeLeech|Life Leech] recovers based on your [Cold] damage as well as [Physical] damage",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_2578739902",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": "1",
+										"max": "1"
+									}
+								]
+							}
+						]
+					}
+				],
+				"flavourText": [
+					"\"We unite under magicks older than man! Those of the First Ones,\r",
+					"and those of the Stars. With the Greatwolf's strength, blessed by \r",
+					"Agnar's runes, we will rend man's Corruption from the very earth!\"\r",
+					"- Varric, the First Thane"
+				],
+				"frameType": 3,
+				"frameTypeId": "Unique",
+				"socketedItems": [
+					{
+						"realm": "poe2",
+						"verified": true,
+						"w": 1,
+						"h": 1,
+						"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvQmxhbmtHZW0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/250ec3ed08/BlankGem.png",
+						"support": false,
+						"league": "Conquerors of Wraeclast",
+						"gemSockets": [
+							"W",
+							"W",
+							"W",
+							"W"
+						],
+						"sockets": [
+							{
+								"group": 0,
+								"type": "gem"
+							},
+							{
+								"group": 1,
+								"type": "gem"
+							},
+							{
+								"group": 2,
+								"type": "gem"
+							},
+							{
+								"group": 3,
+								"type": "gem"
+							}
+						],
+						"name": "",
+						"typeLine": "Fangs of Agnar",
+						"baseType": "Fangs of Agnar",
+						"ilvl": 0,
+						"identified": true,
+						"properties": [
+							{
+								"name": "[Attack], [Sword], [Melee], [Slam], [AoESkill|AoE], [Cold], [DurationSkill|Duration]",
+								"values": [],
+								"displayMode": 0
+							},
+							{
+								"name": "Level",
+								"values": [
+									[
+										"18",
+										0
+									]
+								],
+								"displayMode": 0,
+								"type": 5
+							},
+							{
+								"name": "Attack Damage",
+								"values": [
+									[
+										"212%",
+										0
+									]
+								],
+								"displayMode": 0
+							}
+						],
+						"requirements": [
+							{
+								"name": "Level",
+								"values": [
+									[
+										"78",
+										0
+									]
+								],
+								"displayMode": 0,
+								"type": 62
+							},
+							{
+								"name": "[Strength|Str]",
+								"values": [
+									[
+										"75",
+										0
+									]
+								],
+								"displayMode": 1,
+								"type": 63
+							},
+							{
+								"name": "[Dexterity|Dex]",
+								"values": [
+									[
+										"75",
+										0
+									]
+								],
+								"displayMode": 1,
+								"type": 64
+							}
+						],
+						"weaponRequirements": [
+							{
+								"name": "",
+								"values": [
+									[
+										"[Sword|Two Hand Sword]",
+										0
+									]
+								],
+								"displayMode": 0,
+								"type": 96
+							}
+						],
+						"secDescrText": "Swing your [Sword] once to each side, creating two walls of fang-like [IceCrystals|Ice Crystals] before you. Then coat your blade in ice before [Slam|Slamming] it down, dealing damage and destroying [IceCrystals|Crystals] in the area.",
+						"gemTabs": [
+							{
+								"name": "Slam",
+								"pages": [
+									{
+										"stats": [
+											"[Conversion|Converts] 50% of [Physical|Physical] damage to [Cold|Cold] damage",
+											"Radius is 2.5 metres"
+										],
+										"skillName": "Swing"
+									},
+									{
+										"properties": [
+											{
+												"name": "Attack Damage",
+												"values": [
+													[
+														"88%",
+														0
+													]
+												],
+												"displayMode": 0
+											}
+										],
+										"stats": [
+											"[Conversion|Converts] 100% of [Physical|Physical] damage to [Cold|Cold] damage",
+											"Explosion radius is 5 metres",
+											"[IceCrystals|Ice Crystal] duration is 5 seconds",
+											"[IceCrystals|Ice Crystals] have 8032 maximum Life",
+											"Wall is 8 metres long"
+										],
+										"skillName": "Crystal"
+									},
+									{
+										"properties": [
+											{
+												"name": "Cost",
+												"values": [
+													[
+														"0 Mana",
+														0
+													]
+												],
+												"displayMode": 0
+											},
+											{
+												"name": "Attack Damage",
+												"values": [
+													[
+														"528%",
+														0
+													]
+												],
+												"displayMode": 0
+											}
+										],
+										"stats": [
+											"[Conversion|Converts] 70% of [Physical|Physical] damage to [Cold|Cold] damage",
+											"Impact radius is 5 metres",
+											"[Hit|Hits] destroy [IceCrystals|Ice Crystals]"
+										],
+										"skillName": "Slam"
+									}
+								]
+							}
+						],
+						"gemSkill": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvQWduYXJTa2lsbCIsInJlYWxtIjoicG9lMiJ9XQ/2983e04944/AgnarSkill.png",
+						"descrText": "Skills can be managed in the Skills Panel.",
+						"frameType": 4,
+						"frameTypeId": "Gem",
+						"socketedItems": []
+					}
+				],
+				"extended": {
+					"dps": 30,
+					"pdps": 30,
+					"edps": 0,
+					"dps_aug": true,
+					"pdps_aug": true,
+					"hashes": {
+						"explicit": [
+							[
+								"explicit.stat_1893592604",
+								[
+									1
+								]
+							],
+							[
+								"explicit.stat_518292764",
+								[
+									2
+								]
+							],
+							[
+								"explicit.stat_2694482655",
+								[
+									3
+								]
+							],
+							[
+								"explicit.stat_4154621190",
+								[
+									4
+								]
+							],
+							[
+								"explicit.stat_330530785",
+								[
+									5
+								]
+							],
+							[
+								"explicit.stat_2578739902",
+								[
+									6
+								]
+							]
+						],
+						"implicit": [
+							[
+								"implicit.stat_55876295",
+								[
+									0
+								]
+							]
+						],
+						"skill": [
+							[
+								"skill.fangs_of_agnar",
+								null
+							]
+						]
+					}
+				}
+			}
+		}
+	},
+	"headers": {
+		"search": {
+			"x-rate-limit-ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+			"x-rate-limit-ip-state": "1:10:0,1:60:0,7:300:0,195:21600:0",
+			"x-rate-limit-policy": "trade-search-request-limit",
+			"x-rate-limit-rules": "Ip"
+		},
+		"fetch": {
+			"x-rate-limit-ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+			"x-rate-limit-ip-state": "1:4:0,1:12:0,10:300:0,303:21600:0",
+			"x-rate-limit-policy": "trade-fetch-request-limit",
+			"x-rate-limit-rules": "Ip"
+		}
+	}
+}

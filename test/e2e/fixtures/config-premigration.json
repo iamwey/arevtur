@@ -1,0 +1,135 @@
+{
+	"league": "Conquerors of Wraeclast",
+	"version2": true,
+	"restrictToPoeWindow": true,
+	"chatNotifications": false,
+	"darkTheme": true,
+	"viewHorizontal": true,
+	"viewMaximize": false,
+	"experimental": false,
+	"tourComplete": true,
+	"buildParams": {
+		"pobPath": "",
+		"buildPath": "",
+		"weights2": [
+			{
+				"name": "TotalEHP",
+				"percentWeight": 0.5,
+				"flatWeight": 0,
+				"flatWeightType": false,
+				"currentValue": 0
+			},
+			{
+				"name": "Life",
+				"percentWeight": 0,
+				"flatWeight": 0,
+				"flatWeightType": false,
+				"currentValue": 0
+			},
+			{
+				"name": "Mana",
+				"percentWeight": 0,
+				"flatWeight": 0,
+				"flatWeightType": false,
+				"currentValue": 0
+			},
+			{
+				"name": "ManaRegen",
+				"percentWeight": 0,
+				"flatWeight": 0,
+				"flatWeightType": false,
+				"currentValue": 0
+			},
+			{
+				"name": "FireResistTotal",
+				"percentWeight": 0,
+				"flatWeight": 0.05,
+				"flatWeightType": true,
+				"currentValue": 0
+			},
+			{
+				"name": "ColdResistTotal",
+				"percentWeight": 0,
+				"flatWeight": 0.05,
+				"flatWeightType": true,
+				"currentValue": 0
+			},
+			{
+				"name": "LightningResistTotal",
+				"percentWeight": 0,
+				"flatWeight": 0.05,
+				"flatWeightType": true,
+				"currentValue": 0
+			},
+			{
+				"name": "ChaosResistTotal",
+				"percentWeight": 0,
+				"flatWeight": 0.07,
+				"flatWeightType": true,
+				"currentValue": 0
+			},
+			{
+				"name": "TotalDPS",
+				"percentWeight": 0.35,
+				"flatWeight": 0,
+				"flatWeightType": false,
+				"currentValue": 0
+			},
+			{
+				"name": "Str",
+				"percentWeight": 0,
+				"flatWeight": 0,
+				"flatWeightType": false,
+				"currentValue": 0
+			},
+			{
+				"name": "Int",
+				"percentWeight": 0,
+				"flatWeight": 0,
+				"flatWeightType": false,
+				"currentValue": 0
+			},
+			{
+				"name": "Dex",
+				"percentWeight": 0,
+				"flatWeight": 0,
+				"flatWeightType": false,
+				"currentValue": 0
+			},
+			{
+				"name": "",
+				"percentWeight": 0,
+				"flatWeight": 0,
+				"flatWeightType": false,
+				"currentValue": 0
+			}
+		],
+		"options": {
+			"includeEldritch": false,
+			"includeInfluence": false,
+			"includeTalisman": false
+		},
+		"extraMods": {
+			"ignoreEs": false,
+			"equalElementalResists": false,
+			"equalChaosResist": false,
+			"infiniteLeech": false,
+			"infiniteLifeLeech": false
+		},
+		"weights": {
+			"effectiveHealth": "0.5",
+			"totalLife": "0",
+			"totalMana": "0",
+			"manaRegen": "0",
+			"elementalResist": ".1",
+			"chaosResist": ".2",
+			"damage": "1",
+			"str": "0",
+			"dex": "0",
+			"int": "0"
+		}
+	},
+	"userId": "0",
+	"sessionId": "",
+	"tradeSiteLogIn": true
+}
